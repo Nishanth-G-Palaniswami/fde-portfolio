@@ -14,6 +14,7 @@ const GOT2EAT: ShortEngagement = {
   company: "Got2eat",
   role: "AI Engineer",
   period: "August 2026 – Present",
+  current: true,
   location: "Remote · New York, NY",
   summary: "A community map of complete meals under $15, on the web and iOS.",
   ownedLabel: FIELD_LABELS.owned,
@@ -67,6 +68,25 @@ const SAIL: FullEngagement = {
       ],
       bullets: [],
       figures: [{ value: "166", label: "HTS releases tracked, Jan 2018 to May 2026" }],
+      // Every string is a fragment of this field's paragraph. The ownership marks follow the
+      // "What I owned" paragraph (engine owned end to end, duty-calculation pipeline solely
+      // built) and the stack line's "(team platform)".
+      flow: {
+        source: "Every HTS revision",
+        intake: "ingests and versions",
+        core: {
+          label: "Revision engine",
+          detail: "Python and SQL over SQLite and Parquet, served through FastAPI",
+          owner: "self",
+        },
+        gate: { label: "Golden tests, pytest and GitHub Actions", verb: "gate every release" },
+        outputs: [
+          { verb: "surfaces", label: "Normalized changes between any two revisions" },
+          { verb: "powers", label: "Downstream duty calculation", owner: "self" },
+          { label: "The team’s DuckDB and Supabase layer", after: "consumes the output", owner: "team" },
+        ],
+        ownerLabels: { self: FIELD_LABELS.owned, team: "Team platform" },
+      },
       stack:
         "Python · SQL · SQLite · Parquet · FastAPI · pytest · GitHub Actions · DuckDB + Supabase (team platform) · R (validation harnesses)",
     },

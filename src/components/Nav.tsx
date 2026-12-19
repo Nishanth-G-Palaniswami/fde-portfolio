@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ARROW_NUDGE } from "../motion";
+import { useMarker } from "../useMarker";
+import Marker from "./Marker";
 import { NAV_ITEMS, SITE, UI } from "../content/site";
 import { useSectionTracker } from "../useSectionTracker";
 import NMark from "./NMark";
 
 const MENU_ID = "nav-menu";
 
-export default function Nav() {
+export default function Nav({ reduce }: { reduce: boolean }) {
   const { active } = useSectionTracker(NAV_ITEMS);
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
+  const list = useRef<HTMLElement>(null);
+  const marker = useMarker(list, active);
 
   useEffect(() => {
     if (open) panel.current?.querySelector<HTMLElement>("a")?.focus();
@@ -39,7 +44,7 @@ export default function Nav() {
           <span className="truncate text-small font-medium">{SITE.name}</span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+        <nav ref={list} aria-label="Primary" className="relative hidden items-center gap-8 lg:flex">
           {NAV_ITEMS.map((item, i) => {
             const isCurrent = i === active;
             return (
@@ -49,11 +54,11 @@ export default function Nav() {
                 aria-current={isCurrent ? "location" : undefined}
                 className={`tx text-small underline underline-offset-8 hover:text-text ${
                   isCurrent
-                    ? "font-medium text-text decoration-accent decoration-2"
+                    ? "font-medium text-text decoration-transparent decoration-1"
                     : "text-text-2 decoration-transparent decoration-1"
                 }`}
               >
-                {item.label}
+                <span data-marker-item>{item.label}</span>
               </a>
             );
           })}
@@ -61,12 +66,17 @@ export default function Nav() {
             href={SITE.resumeHref}
             target="_blank"
             rel="noreferrer"
-            className="tx inline-flex items-center gap-1 text-small text-text-2 underline decoration-transparent decoration-1 underline-offset-8 hover:text-text hover:decoration-current"
+            className="tx group inline-flex items-center gap-1 text-small text-text-2 underline decoration-transparent decoration-1 underline-offset-8 hover:text-text hover:decoration-current"
           >
             {UI.resume}
-            <ArrowUpRight aria-hidden="true" size={16} />
+            <ArrowUpRight
+              aria-hidden="true"
+              size={16}
+              className={ARROW_NUDGE}
+            />
             <span className="sr-only">{UI.newTab}</span>
           </a>
+          {marker && <Marker box={marker} reduce={reduce} />}
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">

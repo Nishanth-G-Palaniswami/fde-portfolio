@@ -48,6 +48,7 @@ export const UI = {
   copyFailed: "Couldn't copy. The address is ng3124@nyu.edu",
   copiedStatus: "Email address copied",
   verify: "Verify",
+  stack: "Stack",
   menu: "Menu",
   closeMenu: "Close menu",
   newTab: "(opens in a new tab)",
@@ -62,7 +63,7 @@ export const UI = {
   },
 } as const;
 
-// Working field names. Rendered dimmed; not approved copy.
+// Working field names, rendered as each field's heading; not approved copy.
 export const FIELD_LABELS = {
   ask: "The ask",
   "walked-into": "What I walked into",

@@ -1,0 +1,120 @@
+import type { ReactNode } from "react";
+import { motion } from "motion/react";
+import type { Variants } from "motion/react";
+import { ArrowDown, ArrowRight, CornerDownRight } from "lucide-react";
+import type { Flow, FlowOutput } from "../../content/types";
+import { DURATION, EASE_OUT } from "../../motion";
+
+const STAGGER = 0.07;
+// An icon column and a text column, so every row's text starts on one edge.
+const ICON_ROW = "grid grid-cols-[1.25rem_1fr] gap-x-3";
+
+const WRAPPER: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: STAGGER } },
+};
+
+const ROW: Variants = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: DURATION.base, ease: EASE_OUT } },
+};
+
+function Row({
+  reduce,
+  className,
+  children,
+}: {
+  reduce: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <motion.div className={className} variants={ROW}>
+      {children}
+    </motion.div>
+  );
+}
+
+function labelClass(owner: FlowOutput["owner"]): string {
+  if (owner === "self") return "font-medium text-text";
+  if (owner === "team") return "text-text-2";
+  return "text-text";
+}
+
+// Every string is a fragment of the paragraph above, so the diagram is hidden from
+// assistive technology.
+export default function FlowDiagram({ flow, reduce }: { flow: Flow; reduce: boolean }) {
+  const { source, intake, core, gate, outputs, ownerLabels } = flow;
+  const body = (
+    <>
+      <Row reduce={reduce}>
+        <p className="font-medium text-text">{source}</p>
+      </Row>
+      <Row reduce={reduce} className={`${ICON_ROW} items-center py-3 text-small text-text-3`}>
+        <ArrowDown size={16} />
+        <span>{intake}</span>
+      </Row>
+      <Row reduce={reduce} className="border-t border-b border-line py-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+          <span className="font-medium text-text">{core.label}</span>
+          {core.owner && <span className="text-small text-text-2">{ownerLabels[core.owner]}</span>}
+        </div>
+        <p className="mt-1 text-small text-text-2">{core.detail}</p>
+        <p className={`${ICON_ROW} mt-4 items-baseline text-small`}>
+          <CornerDownRight size={16} className="self-start text-text-3" />
+          <span>
+            <span className="text-text-2">{gate.label}</span>{" "}
+            <span className="text-text-3">{gate.verb}</span>
+          </span>
+        </p>
+      </Row>
+      {outputs.map((o, i) => (
+        <Row
+          key={o.label}
+          reduce={reduce}
+          className={`grid grid-cols-[1.25rem_1fr_auto] items-baseline gap-x-3 py-4 ${
+            i < outputs.length - 1 ? "border-b border-line" : ""
+          }`}
+        >
+          <ArrowRight size={16} className="text-text-3" />
+          <span className="min-w-0 col-span-2 sm:col-span-1">
+            {o.verb && <span className="text-small text-text-3">{o.verb} </span>}
+            <span className={labelClass(o.owner)}>{o.label}</span>
+            {o.after && <span className="text-small text-text-3"> {o.after}</span>}
+          </span>
+          {o.owner && (
+            <span
+              className={`col-start-2 col-span-2 text-small sm:col-start-3 sm:col-span-1 ${
+                o.owner === "self" ? "text-text-2" : "text-text-3"
+              }`}
+            >
+              {ownerLabels[o.owner]}
+            </span>
+          )}
+        </Row>
+      ))}
+    </>
+  );
+  const className = "max-w-[48ch] text-body";
+  if (reduce) {
+    return (
+      <div aria-hidden="true" data-flow className={className}>
+        {body}
+      </div>
+    );
+  }
+  return (
+    <motion.div
+      aria-hidden="true"
+      data-flow
+      className={className}
+      variants={WRAPPER}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.3 }}
+    >
+      {body}
+    </motion.div>
+  );
+}

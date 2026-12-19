@@ -22,6 +22,26 @@ export type Figure = {
   label: string;
 };
 
+/** Who a part of a system belongs to, where the page's own sentences say so. */
+export type FlowOwner = "self" | "team";
+export type FlowOutput = {
+  /** What the core does to this output; shown before its name. */
+  verb?: string;
+  label: string;
+  /** Words that follow the name, when the output is the subject of the source sentence. */
+  after?: string;
+  owner?: FlowOwner;
+};
+/** A small system diagram. Every string is a fragment of a sentence already on the page. */
+export type Flow = {
+  source: string;
+  intake: string;
+  core: { label: string; detail: string; owner?: FlowOwner };
+  gate: { label: string; verb: string };
+  outputs: readonly FlowOutput[];
+  ownerLabels: Readonly<Record<FlowOwner, string>>;
+};
+
 export type FieldId = "ask" | "walked-into" | "owned" | "brought-back";
 
 /** One of the four fixed fields of a full engagement. */
@@ -29,13 +49,15 @@ export type Field = {
   id: FieldId;
   /** DOM id, the target of a link in the key. */
   anchor: string;
-  /** Working label. Rendered dimmed; not approved copy. */
+  /** Working label, rendered as the field's heading; not approved copy. */
   label: string;
   paragraphs: readonly string[];
   bullets: readonly string[];
   figures: readonly Figure[];
   /** The stack line, where the plan places it in this field. */
   stack?: string;
+  /** A small system diagram, drawn after the paragraphs. */
+  flow?: Flow;
 };
 
 type EngagementBase = {
@@ -46,6 +68,8 @@ type EngagementBase = {
   /** How the role was held when it was not a regular position, for example "Internship". Shown small under the role. */
   employmentType?: string;
   period: string;
+  /** The engagement is ongoing; drawn as a small mark beside the dates. */
+  current?: boolean;
   location?: string;
   /** One line on what the company or product is. */
   summary?: string;

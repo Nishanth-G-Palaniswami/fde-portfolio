@@ -30,16 +30,38 @@ export default function App() {
   // target, so a shared link lands at the top. Scroll once after the first render,
   // instantly, so the section arrives without a long glide. (From nishanth-portfolio
   // at 1b12202, src/App.jsx.)
+  //
+  // The web font can arrive after that and change the height of everything above the
+  // target. The browser does not always hold the place (a block that is still rising in
+  // switches scroll anchoring off), so land once more when the fonts are in, unless the
+  // reader has already started to scroll.
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (!id) return;
     const target = document.getElementById(id);
     if (!target) return;
-    const root = document.documentElement;
-    const previous = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
-    target.scrollIntoView();
-    root.style.scrollBehavior = previous;
+    const land = (): void => {
+      const root = document.documentElement;
+      const previous = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      target.scrollIntoView();
+      root.style.scrollBehavior = previous;
+    };
+    land();
+    let waiting = true;
+    const stop = (): void => {
+      waiting = false;
+    };
+    const signals = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    signals.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+    void document.fonts.ready.then(() => {
+      if (waiting) land();
+      stop();
+    });
+    return () => {
+      stop();
+      signals.forEach((type) => window.removeEventListener(type, stop));
+    };
   }, []);
 
   const Engagement = LOOKS[look];
@@ -52,10 +74,10 @@ export default function App() {
       >
         {UI.skipLink}
       </a>
-      <Nav />
+      <Nav reduce={reduce} />
       <main id="main" tabIndex={-1} className="pt-[var(--header-h)]">
         <div className="mx-auto max-w-[120rem] px-[var(--space-page)]">
-          <Opening />
+          <Opening reduce={reduce} />
           <SectionBlock id="work" title={UI.sections.work}>
             <div className="flex flex-col gap-[var(--space-job)]">
               {ENGAGEMENTS.map((e) => (
@@ -63,10 +85,10 @@ export default function App() {
               ))}
             </div>
           </SectionBlock>
-          <Systems />
+          <Systems reduce={reduce} />
           <Certificates reduce={reduce} />
           <Education reduce={reduce} />
-          <Contact />
+          <Contact reduce={reduce} />
         </div>
       </main>
       <LookSwitch current={look} />

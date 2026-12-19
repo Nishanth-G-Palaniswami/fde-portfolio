@@ -3,22 +3,38 @@ import type { ReactNode } from "react";
 import type { EngagementProps } from "../types";
 import type { Field, Figure, FullEngagement, Photo, ShortEngagement } from "../../content/types";
 import BulletList from "../../components/BulletList";
-import FigureItem from "../../components/FigureItem";
+import Marker from "../../components/Marker";
 import OutLink from "../../components/OutLink";
 import PhotoFrame from "../../components/PhotoFrame";
+import Reveal from "../../components/Reveal";
+import StackRow from "../../components/StackRow";
+import { useMarker } from "../../useMarker";
+import FlowDiagram from "./FlowDiagram";
 import StepStrip from "./StepStrip";
 import { useStep } from "./useStep";
 
 type Base = FullEngagement | ShortEngagement;
 
+// Results, one figure per row with the labels on one edge. Two or more figures are ruled
+// into a ledger; a single figure stands without rules.
 function Figures({ figures }: { figures: readonly Figure[] }) {
   if (figures.length === 0) return null;
+  const last = figures.length - 1;
+  const ruled = figures.length > 1;
   return (
-    <div
-      className={`grid gap-x-6 gap-y-8 lg:grid-cols-1 lg:gap-y-6 ${figures.length > 1 ? "grid-cols-2" : ""}`}
-    >
-      {figures.map((f) => (
-        <FigureItem key={f.value} figure={f} />
+    <div className="max-w-[48ch] text-body">
+      {figures.map((f, i) => (
+        <div
+          key={f.value}
+          className={`flex items-baseline-last gap-5 ${
+            ruled ? `border-t border-line py-5 ${i === last ? "border-b" : ""}` : ""
+          }`}
+        >
+          <span className="min-w-[2.6em] shrink-0 text-display font-medium tabular-nums text-text">
+            {f.value}
+          </span>
+          <span className="max-w-[24ch] text-body text-text-2">{f.label}</span>
+        </div>
       ))}
     </div>
   );
@@ -57,7 +73,12 @@ function Pinned({ engagement, children }: { engagement: Base; children?: ReactNo
       )}
       {engagement.summary && <p className="mt-4 text-body text-text-2">{engagement.summary}</p>}
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small text-text-2">
-        <span>{engagement.period}</span>
+        <span>
+          {engagement.current && (
+            <span aria-hidden="true" className="mr-2 inline-block size-2 rounded-full bg-accent align-middle" />
+          )}
+          {engagement.period}
+        </span>
         {engagement.location && <span>{engagement.location}</span>}
       </p>
       {engagement.links.length > 0 && (
@@ -72,7 +93,7 @@ function Pinned({ engagement, children }: { engagement: Base; children?: ReactNo
   );
 }
 
-function FieldBody({ field }: { field: Field }) {
+function FieldBody({ field, number, reduce }: { field: Field; number: number; reduce: boolean }) {
   const [first, ...others] = field.paragraphs;
   let lead: string | null = null;
   let firstRest: string | null = first ?? null;
@@ -86,10 +107,16 @@ function FieldBody({ field }: { field: Field }) {
   }
   return (
     <>
-      <h4 data-jump-focus tabIndex={-1} className="text-small text-text-3">
-        {field.label}
+      <h4
+        data-jump-focus
+        tabIndex={-1}
+        className="flex items-baseline gap-4 text-body font-medium text-text"
+      >
+        <span className="tabular-nums text-text-3">{number}</span>{" "}
+        <span>{field.label}</span>
       </h4>
       <div className="mt-4 flex flex-col gap-6">
+        {lead === null && <Figures figures={field.figures} />}
         {lead && <p className="max-w-[26ch] text-heading font-medium text-text">{lead}</p>}
         {firstRest && <p className="max-w-[48ch] text-body text-text-2">{firstRest}</p>}
         {others.map((p) => (
@@ -97,9 +124,10 @@ function FieldBody({ field }: { field: Field }) {
             {p}
           </p>
         ))}
-        <Figures figures={field.figures} />
+        {lead !== null && <Figures figures={field.figures} />}
+        {field.flow && <FlowDiagram flow={field.flow} reduce={reduce} />}
         {field.bullets.length > 0 && <BulletList items={field.bullets} className="max-w-[48ch]" />}
-        {field.stack && <p className="max-w-[72ch] text-small text-text-3">{field.stack}</p>}
+        {field.stack && <StackRow stack={field.stack} />}
       </div>
     </>
   );
@@ -112,6 +140,8 @@ function FullLayout({ engagement, reduce }: { engagement: FullEngagement; reduce
     ref,
     fields.map((f) => f.anchor),
   );
+  const listRef = useRef<HTMLElement>(null);
+  const marker = useMarker(listRef, current);
   const currentField = fields[current];
   if (!currentField) throw new Error(`Engagement ${engagement.id}: no field at step ${current}`);
 
@@ -122,8 +152,13 @@ function FullLayout({ engagement, reduce }: { engagement: FullEngagement; reduce
       className="scroll-mt-[var(--header-h)] lg:grid lg:grid-cols-12 lg:gap-x-12"
     >
       <Pinned engagement={engagement}>
-        <nav data-step-index aria-labelledby={`${engagement.id}-title`} className="mt-10 hidden lg:block">
-          <ol className="text-small">
+        <nav
+          ref={listRef}
+          data-step-index
+          aria-labelledby={`${engagement.id}-title`}
+          className="relative mt-10 hidden lg:block"
+        >
+          <ol className="text-body">
             {fields.map((f, i) => (
               <li key={f.id}>
                 <a
@@ -137,30 +172,33 @@ function FullLayout({ engagement, reduce }: { engagement: FullEngagement; reduce
                     className={`w-6 shrink-0 tabular-nums ${i === current ? "text-accent" : ""}`}
                   >
                     {i + 1}
-                  </span>
-                  <span>{f.label}</span>
+                  </span>{" "}
+                  <span data-marker-item>{f.label}</span>
                 </a>
               </li>
             ))}
           </ol>
+          {marker && <Marker box={marker} reduce={reduce} />}
         </nav>
       </Pinned>
       <div className="mt-12 lg:col-span-7 lg:col-start-6 lg:mt-0">
         <div className="flex flex-col gap-[var(--space-step)]">
-          {fields.map((f) => (
+          {fields.map((f, i) => (
             <div
               key={f.id}
               id={f.anchor}
               className="scroll-mt-[calc(var(--header-h)+var(--space-lead)+2.25rem)] lg:scroll-mt-[calc(var(--header-h)+var(--space-lead))]"
             >
-              <FieldBody field={f} />
+              <Reveal reduce={reduce}>
+                <FieldBody field={f} number={i + 1} reduce={reduce} />
+              </Reveal>
             </div>
           ))}
         </div>
         {engagement.photo && (
-          <div className="mt-[var(--space-step)]">
+          <Reveal reduce={reduce} className="mt-[var(--space-step)]">
             <PhotoBlock photo={engagement.photo} reduce={reduce} />
-          </div>
+          </Reveal>
         )}
       </div>
       <StepStrip inside={inside} current={current} total={fields.length} label={currentField.label} />
@@ -177,15 +215,15 @@ function ShortLayout({ engagement, reduce }: { engagement: ShortEngagement; redu
     >
       <Pinned engagement={engagement} />
       <div className="mt-12 flex flex-col gap-[var(--space-step)] lg:col-span-7 lg:col-start-6 lg:mt-0">
-        <div>
-          <h4 className="text-small text-text-3">{engagement.ownedLabel}</h4>
+        <Reveal reduce={reduce}>
+          <h4 className="text-body font-medium text-text">{engagement.ownedLabel}</h4>
           <div className="mt-4">
             <BulletList items={engagement.owned} className="max-w-[48ch]" />
-            <p className="mt-6 max-w-[72ch] text-small text-text-3">{engagement.stack}</p>
+            <StackRow stack={engagement.stack} className="mt-6" />
           </div>
-        </div>
-        <div>
-          <h4 className="text-small text-text-3">{engagement.broughtBackLabel}</h4>
+        </Reveal>
+        <Reveal reduce={reduce}>
+          <h4 className="text-body font-medium text-text">{engagement.broughtBackLabel}</h4>
           <div className="mt-4">
             {engagement.broughtBack.map((line) => (
               <p key={line} className="max-w-[24ch] text-heading font-medium text-text">
@@ -203,7 +241,7 @@ function ShortLayout({ engagement, reduce }: { engagement: ShortEngagement; redu
               </div>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </article>
   );
