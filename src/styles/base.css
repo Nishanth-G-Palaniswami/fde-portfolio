@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Scaffold probe: these three classes exist only to prove the theme reset in the
+   built CSS. Step 2 replaces this file's contents below the import. */
+@theme {
+  --text-*: initial;
+  --text-small: 0.875rem;
+}
