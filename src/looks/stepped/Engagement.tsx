@@ -44,18 +44,11 @@ function Heading({ engagement }: { engagement: Base }) {
   );
 }
 
-function Pinned({
-  engagement,
-  sticky,
-  children,
-}: {
-  engagement: Base;
-  sticky: boolean;
-  children?: ReactNode;
-}) {
+// Every engagement's name stays beside its content from 1024px, full layout or short.
+function Pinned({ engagement, children }: { engagement: Base; children?: ReactNode }) {
   return (
     <div
-      {...(sticky ? { "data-sticky": "" } : {})}
+      data-sticky
       className="lg:sticky lg:top-[calc(var(--header-h)+var(--space-lead))] lg:col-span-4 lg:self-start"
     >
       <Heading engagement={engagement} />
@@ -125,7 +118,7 @@ function FullLayout({ engagement, reduce }: { engagement: FullEngagement; reduce
       id={engagement.id}
       className="scroll-mt-[var(--header-h)] lg:grid lg:grid-cols-12 lg:gap-x-12"
     >
-      <Pinned engagement={engagement} sticky>
+      <Pinned engagement={engagement}>
         <nav data-step-index aria-labelledby={`${engagement.id}-title`} className="mt-10 hidden lg:block">
           <ol className="text-small">
             {fields.map((f, i) => (
@@ -179,7 +172,7 @@ function ShortLayout({ engagement, reduce }: { engagement: ShortEngagement; redu
       id={engagement.id}
       className="scroll-mt-[var(--header-h)] lg:grid lg:grid-cols-12 lg:gap-x-12"
     >
-      <Pinned engagement={engagement} sticky={false} />
+      <Pinned engagement={engagement} />
       <div className="mt-12 flex flex-col gap-10 lg:col-span-7 lg:col-start-6 lg:mt-0 lg:gap-16">
         <div>
           <h4 className="text-small text-text-3">{engagement.ownedLabel}</h4>

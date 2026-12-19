@@ -20,7 +20,9 @@ export default function CopyEmail() {
     window.clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(SITE.email);
-    } catch {
+    } catch (error) {
+      // The reader sees the failure message; the reason goes to the console.
+      console.error("Copying the email address failed", error);
       setState("failed");
       return;
     }
