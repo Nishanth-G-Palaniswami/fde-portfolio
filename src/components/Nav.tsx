@@ -30,7 +30,7 @@ export default function Nav() {
       onKeyDown={onKeyDown}
       className="fixed inset-x-0 top-0 z-30 border-b border-line bg-bg"
     >
-      <div className="mx-auto flex h-[var(--header-h)] max-w-[90rem] items-center justify-between px-[var(--space-page)]">
+      <div className="mx-auto flex h-[var(--header-h)] max-w-[120rem] items-center justify-between px-[var(--space-page)]">
         <a
           href="#top"
           className="tx flex min-h-11 min-w-0 items-center gap-3 text-text underline decoration-transparent decoration-1 underline-offset-[6px] hover:decoration-current"

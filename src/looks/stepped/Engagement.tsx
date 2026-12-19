@@ -52,6 +52,9 @@ function Pinned({ engagement, children }: { engagement: Base; children?: ReactNo
       className="lg:sticky lg:top-[calc(var(--header-h)+var(--space-lead))] lg:col-span-4 lg:self-start"
     >
       <Heading engagement={engagement} />
+      {engagement.employmentType && (
+        <p className="mt-1 text-small text-text-2">{engagement.employmentType}</p>
+      )}
       {engagement.summary && <p className="mt-4 text-body text-text-2">{engagement.summary}</p>}
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small text-text-2">
         <span>{engagement.period}</span>
@@ -88,15 +91,15 @@ function FieldBody({ field }: { field: Field }) {
       </h4>
       <div className="mt-4 flex flex-col gap-6">
         {lead && <p className="max-w-[26ch] text-heading font-medium text-text">{lead}</p>}
-        {firstRest && <p className="max-w-[70ch] text-body text-text-2">{firstRest}</p>}
+        {firstRest && <p className="max-w-[48ch] text-body text-text-2">{firstRest}</p>}
         {others.map((p) => (
-          <p key={p} className="max-w-[70ch] text-body text-text-2">
+          <p key={p} className="max-w-[48ch] text-body text-text-2">
             {p}
           </p>
         ))}
         <Figures figures={field.figures} />
-        {field.bullets.length > 0 && <BulletList items={field.bullets} className="max-w-[70ch]" />}
-        {field.stack && <p className="text-small text-text-3">{field.stack}</p>}
+        {field.bullets.length > 0 && <BulletList items={field.bullets} className="max-w-[48ch]" />}
+        {field.stack && <p className="max-w-[72ch] text-small text-text-3">{field.stack}</p>}
       </div>
     </>
   );
@@ -143,19 +146,19 @@ function FullLayout({ engagement, reduce }: { engagement: FullEngagement; reduce
         </nav>
       </Pinned>
       <div className="mt-12 lg:col-span-7 lg:col-start-6 lg:mt-0">
-        <div className="flex flex-col gap-16 lg:gap-0">
+        <div className="flex flex-col gap-[var(--space-step)]">
           {fields.map((f) => (
             <div
               key={f.id}
               id={f.anchor}
-              className="scroll-mt-[calc(var(--header-h)+var(--space-lead)+2.25rem)] lg:min-h-[72vh] lg:scroll-mt-[calc(var(--header-h)+var(--space-lead))]"
+              className="scroll-mt-[calc(var(--header-h)+var(--space-lead)+2.25rem)] lg:scroll-mt-[calc(var(--header-h)+var(--space-lead))]"
             >
               <FieldBody field={f} />
             </div>
           ))}
         </div>
         {engagement.photo && (
-          <div className="mt-16 lg:mt-0">
+          <div className="mt-[var(--space-step)]">
             <PhotoBlock photo={engagement.photo} reduce={reduce} />
           </div>
         )}
@@ -173,12 +176,12 @@ function ShortLayout({ engagement, reduce }: { engagement: ShortEngagement; redu
       className="scroll-mt-[var(--header-h)] lg:grid lg:grid-cols-12 lg:gap-x-12"
     >
       <Pinned engagement={engagement} />
-      <div className="mt-12 flex flex-col gap-10 lg:col-span-7 lg:col-start-6 lg:mt-0 lg:gap-16">
+      <div className="mt-12 flex flex-col gap-[var(--space-step)] lg:col-span-7 lg:col-start-6 lg:mt-0">
         <div>
           <h4 className="text-small text-text-3">{engagement.ownedLabel}</h4>
           <div className="mt-4">
-            <BulletList items={engagement.owned} className="max-w-[70ch]" />
-            <p className="mt-6 text-small text-text-3">{engagement.stack}</p>
+            <BulletList items={engagement.owned} className="max-w-[48ch]" />
+            <p className="mt-6 max-w-[72ch] text-small text-text-3">{engagement.stack}</p>
           </div>
         </div>
         <div>

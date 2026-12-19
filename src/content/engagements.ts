@@ -2,7 +2,9 @@ import { FIELD_LABELS } from "./site";
 import type { Engagement, FullEngagement, ShortEngagement } from "./types";
 
 // Every string below is the live site's text, unchanged (nishanth-portfolio at
-// 1b12202). Which sentence sits under which field follows the brief, section 5.
+// 1b12202), with one exception: the owner set title and employment type on
+// 2026-12-19 (role "Software Engineer", employment type "Internship", for SAIL
+// and Tagwebs). Which sentence sits under which field follows the brief, section 5.
 
 // Got2eat: only lines already public on the live site. Role, title and publicly
 // visible product facts; no figures.
@@ -41,7 +43,8 @@ const SAIL: FullEngagement = {
   layout: "full",
   id: "sail",
   company: "SAIL GTX",
-  role: "Software Engineer Intern",
+  role: "Software Engineer",
+  employmentType: "Internship",
   period: "September 2025 – May 2026",
   summary: "Global Trade Intelligence Platform",
   fields: [
@@ -108,7 +111,8 @@ const TAGWEBS: ShortEngagement = {
   layout: "short",
   id: "tagwebs",
   company: "Tagwebs Technologies",
-  role: "Software Engineer Intern",
+  role: "Software Engineer",
+  employmentType: "Internship",
   period: "April 2023 – May 2024",
   location: "Hybrid · Coimbatore, India",
   ownedLabel: FIELD_LABELS.owned,

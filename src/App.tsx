@@ -16,8 +16,8 @@ import { useSmoothScroll } from "./smoothScroll";
 
 function readLook(): Look {
   const value = new URLSearchParams(window.location.search).get("look");
-  if (value === null || value === "still") return "still";
-  if (value === "stepped") return "stepped";
+  if (value === null || value === "stepped") return "stepped";
+  if (value === "still") return "still";
   throw new Error(`Unknown look "${value}". Valid values are "still" and "stepped".`);
 }
 
@@ -54,10 +54,10 @@ export default function App() {
       </a>
       <Nav />
       <main id="main" tabIndex={-1} className="pt-[var(--header-h)]">
-        <div className="mx-auto max-w-[90rem] px-[var(--space-page)]">
+        <div className="mx-auto max-w-[120rem] px-[var(--space-page)]">
           <Opening />
           <SectionBlock id="work" title={UI.sections.work}>
-            <div className="flex flex-col gap-24 lg:gap-40">
+            <div className="flex flex-col gap-[var(--space-job)]">
               {ENGAGEMENTS.map((e) => (
                 <Engagement key={e.id} engagement={e} reduce={reduce} />
               ))}

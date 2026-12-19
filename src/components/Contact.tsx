@@ -1,11 +1,24 @@
-import { UI } from "../content/site";
+import { CONTACT, SITE, UI } from "../content/site";
+import CopyEmail from "./CopyEmail";
+import OutLink from "./OutLink";
 import SectionBlock from "./SectionBlock";
 
-// Intentionally empty in this pass. The height lets the page scroll the title under the header.
 export default function Contact() {
   return (
-    <SectionBlock id="contact" title={UI.sections.contact} className="pb-[20vh]">
-      <div className="min-h-[40vh]" />
+    <SectionBlock id="contact" title={UI.sections.contact} className="pb-[var(--space-section)]">
+      <div className="lg:grid lg:grid-cols-12 lg:gap-x-12">
+        <div className="lg:col-span-7 lg:col-start-6">
+          <div className="text-heading font-medium">
+            <CopyEmail />
+          </div>
+          <p className="mt-6 max-w-[48ch] text-body text-text-2">{CONTACT.note}</p>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            <OutLink href={SITE.resumeHref} label={UI.resume} />
+            <OutLink href={SITE.linkedinHref} label={UI.linkedin} />
+            <OutLink href={SITE.githubHref} label={UI.github} />
+          </div>
+        </div>
+      </div>
     </SectionBlock>
   );
 }

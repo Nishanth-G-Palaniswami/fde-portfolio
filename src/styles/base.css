@@ -2,15 +2,16 @@
 
 @theme static {
   --text-*: initial;
-  --text-display: clamp(2.75rem, 1.636rem + 4.571vw, 5.75rem);
+  /* Sizes keep their values to 1440px, then grow past it to caps of 120 / 56 / 24 / 16px. */
+  --text-display: calc(clamp(2.75rem, 1.636rem + 4.571vw, 5.75rem) + clamp(0rem, (100vw - 90rem) * 0.025, 1.75rem));
   --text-display--line-height: 1.02;
   --text-display--letter-spacing: -0.035em;
-  --text-heading: clamp(1.75rem, 1.379rem + 1.524vw, 2.75rem);
+  --text-heading: calc(clamp(1.75rem, 1.379rem + 1.524vw, 2.75rem) + clamp(0rem, (100vw - 90rem) * 0.011, 0.75rem));
   --text-heading--line-height: 1.15;
   --text-heading--letter-spacing: -0.02em;
-  --text-body: clamp(1.125rem, 1.055rem + 0.286vw, 1.3125rem);
+  --text-body: calc(clamp(1.125rem, 1.055rem + 0.286vw, 1.3125rem) + clamp(0rem, (100vw - 90rem) * 0.0027, 0.1875rem));
   --text-body--line-height: 1.6;
-  --text-small: 0.875rem;
+  --text-small: calc(0.875rem + clamp(0rem, (100vw - 90rem) * 0.0018, 0.125rem));
   --text-small--line-height: 1.5;
 
   --color-*: initial;
@@ -33,7 +34,10 @@
   --header-h: 56px;
   --space-page: clamp(20px, 4vw, 48px);
   --space-lead: 32px;
-  --space-section: clamp(72px, 60px + 3vw, 96px);
+  /* Spacing order, always: between steps < between jobs < between sections. */
+  --space-step: 4rem;
+  --space-job: 5rem;
+  --space-section: clamp(6rem, 5rem + 4vw, 7.5rem);
   /* Hover and pressed states, derived from the palette. */
   --accent-hover: color-mix(in oklch, var(--color-accent) 88%, var(--color-text));
   --accent-active: color-mix(in oklch, var(--color-accent) 85%, var(--color-bg));
@@ -45,7 +49,9 @@
   :root {
     --header-h: 64px;
     --space-lead: 48px;
-    --space-section: clamp(160px, 80px + 8vw, 200px);
+    --space-step: clamp(7.5rem, 12vh, 10rem);
+    --space-job: clamp(11rem, 9rem + 2.5vw, 13rem);
+    --space-section: clamp(13rem, 8rem + 7vw, 17rem);
   }
 }
 

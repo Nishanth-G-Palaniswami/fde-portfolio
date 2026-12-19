@@ -16,6 +16,9 @@ function HeadingRow({ engagement }: { engagement: EngagementData }) {
           <span className="block text-display font-semibold text-text">{engagement.company}</span>
           <span className="mt-3 block text-body font-medium text-text lg:mt-4">{engagement.role}</span>
         </h3>
+        {engagement.employmentType ? (
+          <p className="mt-1 text-small text-text-2">{engagement.employmentType}</p>
+        ) : null}
         {engagement.summary ? (
           <p className="mt-4 max-w-[62ch] text-body text-text-2">{engagement.summary}</p>
         ) : null}

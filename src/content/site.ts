@@ -11,6 +11,7 @@ export const SITE = {
   email: "ng3124@nyu.edu",
   resumeHref: "https://nishanthgp.me/resume.pdf",
   linkedinHref: "https://www.linkedin.com/in/nishanth-g-palaniswami",
+  githubHref: "https://github.com/Nishanth-G-Palaniswami",
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -30,11 +31,18 @@ export const KEY_STEPS: readonly KeyStep[] = [
   { phrase: "bringing back results", href: "#sail-brought-back" },
 ];
 
+// Contact text is the live site's, unchanged (nishanth-portfolio at 1b12202,
+// src/App.jsx lines 1790-1792; the GitHub address is line 45).
+export const CONTACT = {
+  note: "Open to full-time AI engineering and software roles across agents, data, and backend. Happy to chat about agentic systems, audit-ready data pipelines, or making models behave reliably in production.",
+} as const;
+
 // Interface labels. These are controls and assistive text, not claims.
 export const UI = {
   skipLink: "Skip to content",
   resume: "Resume (PDF)",
   linkedin: "LinkedIn",
+  github: "GitHub",
   copy: "Copy",
   copied: "Copied",
   copyFailed: "Couldn't copy. The address is ng3124@nyu.edu",

@@ -12,7 +12,7 @@ export default function Opening() {
     >
       <h1 className="text-display font-semibold text-text">{SITE.name}</h1>
       <p className="mt-8 text-heading font-medium text-text lg:mt-10">{SITE.role}</p>
-      <p className="mt-6 max-w-[62ch] text-body text-text-2">{SITE.thesis}</p>
+      <p className="mt-6 max-w-[48ch] text-body text-text-2">{SITE.thesis}</p>
 
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 lg:mt-12">
         <a

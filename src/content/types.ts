@@ -43,6 +43,8 @@ type EngagementBase = {
   id: string;
   company: string;
   role: string;
+  /** How the role was held when it was not a regular position, for example "Internship". Shown small under the role. */
+  employmentType?: string;
   period: string;
   location?: string;
   /** One line on what the company or product is. */
