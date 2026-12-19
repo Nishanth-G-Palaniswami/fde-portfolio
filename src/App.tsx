@@ -1,3 +1,75 @@
+import { useEffect } from "react";
+import { useReducedMotion } from "motion/react";
+import Certificates from "./components/Certificates";
+import Contact from "./components/Contact";
+import Education from "./components/Education";
+import LookSwitch from "./components/LookSwitch";
+import Nav from "./components/Nav";
+import Opening from "./components/Opening";
+import SectionBlock from "./components/SectionBlock";
+import Systems from "./components/Systems";
+import { UI } from "./content/site";
+import { ENGAGEMENTS } from "./content/engagements";
+import { LOOKS } from "./looks";
+import type { Look } from "./looks/types";
+import { useSmoothScroll } from "./smoothScroll";
+
+function readLook(): Look {
+  const value = new URLSearchParams(window.location.search).get("look");
+  if (value === null || value === "still") return "still";
+  if (value === "stepped") return "stepped";
+  throw new Error(`Unknown look "${value}". Valid values are "still" and "stepped".`);
+}
+
 export default function App() {
-  return <main id="main" />;
+  const look = readLook();
+  const reduce = useReducedMotion() ?? false;
+  useSmoothScroll(reduce);
+
+  // Deep links: the browser scrolls to the fragment before React has rendered the
+  // target, so a shared link lands at the top. Scroll once after the first render,
+  // instantly, so the section arrives without a long glide. (From nishanth-portfolio
+  // at 1b12202, src/App.jsx.)
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    target.scrollIntoView();
+    root.style.scrollBehavior = previous;
+  }, []);
+
+  const Engagement = LOOKS[look];
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-3 focus:text-small focus:font-medium focus:text-bg"
+      >
+        {UI.skipLink}
+      </a>
+      <Nav />
+      <main id="main" tabIndex={-1} className="pt-[var(--header-h)]">
+        <div className="mx-auto max-w-[90rem] px-[var(--space-page)]">
+          <Opening />
+          <SectionBlock id="work" title={UI.sections.work}>
+            <div className="flex flex-col gap-24 lg:gap-40">
+              {ENGAGEMENTS.map((e) => (
+                <Engagement key={e.id} engagement={e} reduce={reduce} />
+              ))}
+            </div>
+          </SectionBlock>
+          <Systems />
+          <Certificates reduce={reduce} />
+          <Education reduce={reduce} />
+          <Contact />
+        </div>
+      </main>
+      <LookSwitch current={look} />
+    </>
+  );
 }

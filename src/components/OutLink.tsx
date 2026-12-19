@@ -1,0 +1,21 @@
+import { ArrowUpRight } from "lucide-react";
+import { UI } from "../content/site";
+
+type Props = { href: string; label: string; name?: string; className?: string };
+
+/** A link that leaves the site. Opens in a new tab and says so. */
+export default function OutLink({ href, label, name, className = "" }: Props) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={name ? `${label}: ${name} ${UI.newTab}` : undefined}
+      className={`tx inline-flex min-h-11 items-center gap-1 text-accent underline decoration-transparent decoration-1 underline-offset-[6px] hover:decoration-current active:text-[color:var(--accent-active)] lg:min-h-0 ${className}`}
+    >
+      {label}
+      <ArrowUpRight aria-hidden="true" size={16} />
+      <span className="sr-only">{UI.newTab}</span>
+    </a>
+  );
+}
