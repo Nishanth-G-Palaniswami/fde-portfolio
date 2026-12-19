@@ -79,6 +79,12 @@ the verdict back, and call again; stop at a hard cap.
   loop cap and the Console limits in section 6. `max_tokens` gets headroom and its own
   visitor-facing state.
 - Replies are short, so the request is not streamed. The visitor sees a waiting state.
+- One visitor message is up to three model calls, each with thinking, inside one function
+  run. The host stops a run at a fixed time (60 seconds on Netlify, section 8). So the
+  function keeps its own deadline, well under the host's: each call has a timeout, the SDK's
+  automatic retries count against the same deadline, and the loop stops when the time is
+  spent. Running out of time is a designed state. The exact SDK options are confirmed
+  against the SDK's docs when the function is written.
 - No tool has a field that asks the model to write out its reasoning. The docs name that as
   a common cause of one kind of refusal (`reasoning_extraction`), which is billed and has
   no fallback. A proposal carries the command or the path and nothing else.
@@ -161,6 +167,10 @@ Every visitor message costs money and the endpoint is public. Four layers, outer
    not used. When a spend limit is reached, requests return HTTP 400 with error type
    `invalid_request_error` and a message that starts "You have reached your specified API
    usage limits". This is the cap that holds even if the function has a bug.
+   If fallbacks are on (section 7), the per-model rate limits must also leave room for the
+   fallback model. The docs do not publish which model the default routing picks, and a
+   fallback model that is rate limited, or that the workspace cannot use, means the
+   refusal stands.
 2. **The host.** A per-visitor rate limit in front of the function (section 8).
 3. **The function.** Input length cap, session token size cap, loop cap, turn cap,
    `effort: "low"`, and a fixed `max_tokens`.
@@ -193,6 +203,9 @@ Notes:
   because the safety classifiers can decline harmless requests. I would follow it. It puts
   the request on a beta endpoint. Each attempt is billed at the rates of the model that
   ran it.
+- A fallback only happens if the workspace can reach the fallback model and that model has
+  rate limit left. Which model it is, is not published, so its price cannot be put in the
+  cost table. The workspace's monthly limit is what bounds it.
 - Fallbacks add a rule to the interview's history: the response carries a `fallback` block
   that must be sent back exactly where it appeared, and thinking from before it is dropped.
   One more thing for the history code and its tests to get right.
@@ -219,8 +232,8 @@ The live site is on Netlify. From Netlify's docs:
   lag by up to 10 seconds.
 - The visitor's address is on `context.ip`. Environment variables are read with
   `process.env`.
-- A streaming function has a 60 second limit. The limit for an ordinary function was not
-  on the page I read: not checked.
+- A function has 60 seconds, streaming or not, and that limit cannot be changed. A
+  buffered request or response is capped at 6 MB, far above anything here.
 
 Other hosts were not looked at. The new repository has no deploy set up at all, so the
 host is an open decision.
@@ -247,6 +260,7 @@ content. Every sentence is new copy and waits for the owner.
 | Model declined | `stop_reason` is `refusal` |
 | Cut short | `stop_reason` is `max_tokens` |
 | Step limit | The loop cap was reached |
+| Took too long | The function's own deadline passed before the model finished |
 | Too many requests | The host's rate limit answered 429 |
 | Busy | The API is rate limited or overloaded after the SDK's own retries |
 | Resting until next month | The spend limit was reached |
@@ -284,7 +298,8 @@ becomes a link.
 5. **Interview plan**: the fictional sample candidate with two questions (my proposal), or
    the visitor's own resume text.
 6. **History**: the signed session token (my recommendation) or the simpler browser-held list.
-7. **Fallbacks on Opus 5.5**: on (the docs' default, a beta endpoint) or off.
+7. **Fallbacks on Opus 5.5**: on (the docs' default, a beta endpoint) or off. On means the
+   workspace's rate limits also have to allow the fallback model.
 8. **A test runner.** The repository has none. Vitest is the natural fit for a Vite
    project, and it is a new development dependency, so it waits for a yes.
 9. **Console access**: the owner creates the workspace, sets its limits and stores the key.
@@ -315,10 +330,10 @@ Read on 2026-12-19:
 - The Claude API reference bundled with Claude Code: tool use, the hand-written loop and
   the Tool Runner, stop reasons, refusals and fallbacks, the notes for Claude Opus 5.5 and
   Claude Haiku 5.5, typed errors.
-- Netlify docs: Rate limiting; Functions API reference.
+- Netlify docs: Rate limiting; Functions API reference; Configuration for functions.
 - `nishanth-portfolio` at `1b12202`: `src/demos/guardrails.js`, `src/demos/interviewGate.js`,
   `src/demos/demoCall.js`, `netlify.toml`.
 
-Not checked: Anthropic's commercial data retention policy; the time limit for an ordinary
-Netlify function; other hosts; real token counts; whether prompt caching applies to
+Not checked: Anthropic's commercial data retention policy; other hosts; real token counts;
+how long three model calls take in practice against the 60 second limit; whether prompt caching applies to
 prompts this short; the thinking round trip; which model handles the interview better.
