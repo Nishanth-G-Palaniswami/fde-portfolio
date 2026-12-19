@@ -1,0 +1,14 @@
+# Planning material. Stays local, never committed.
+FDE-PORTFOLIO-BRIEF.txt
+fde-brief-files/
+plan.md
+.impeccable.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
