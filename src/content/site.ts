@@ -43,6 +43,8 @@ export const UI = {
   menu: "Menu",
   closeMenu: "Close menu",
   newTab: "(opens in a new tab)",
+  // Joins a step count, as in "2 of 4".
+  stepOf: "of",
   sections: {
     work: "Work",
     systems: "Systems",

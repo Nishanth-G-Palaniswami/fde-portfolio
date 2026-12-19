@@ -11,7 +11,7 @@ export default function OutLink({ href, label, name, className = "" }: Props) {
       target="_blank"
       rel="noreferrer"
       aria-label={name ? `${label}: ${name} ${UI.newTab}` : undefined}
-      className={`tx inline-flex min-h-11 items-center gap-1 text-accent underline decoration-transparent decoration-1 underline-offset-[6px] hover:decoration-current active:text-[color:var(--accent-active)] lg:min-h-0 ${className}`}
+      className={`tx inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-accent underline decoration-transparent decoration-1 underline-offset-[6px] hover:decoration-current active:text-[color:var(--accent-active)] lg:min-h-0 ${className}`}
     >
       {label}
       <ArrowUpRight aria-hidden="true" size={16} />

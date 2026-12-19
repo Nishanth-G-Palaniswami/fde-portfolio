@@ -16,6 +16,10 @@ export default function LookSwitch({ current }: { current: Look }) {
         <a
           key={o.look}
           href={`?look=${o.look}${window.location.hash}`}
+          // The hash moves as the reader jumps around, so read it again at the click.
+          onClick={(event) => {
+            event.currentTarget.href = `?look=${o.look}${window.location.hash}`;
+          }}
           aria-current={o.look === current ? "true" : undefined}
           className={`tx inline-flex min-h-11 items-center hover:text-text ${
             o.look === current ? "text-text" : "text-text-2"
