@@ -16,7 +16,7 @@ import { useStep } from "./useStep";
 type Base = FullEngagement | ShortEngagement;
 
 // Results, one figure per row with the labels on one edge. Two or more figures are ruled
-// into a ledger; a single figure stands without rules.
+// into a ledger, where the labels share one edge; a single figure stands without rules.
 function Figures({ figures }: { figures: readonly Figure[] }) {
   if (figures.length === 0) return null;
   const last = figures.length - 1;
@@ -30,7 +30,9 @@ function Figures({ figures }: { figures: readonly Figure[] }) {
             ruled ? `border-t border-line py-5 ${i === last ? "border-b" : ""}` : ""
           }`}
         >
-          <span className="min-w-[2.6em] shrink-0 text-display font-medium tabular-nums text-text">
+          <span
+            className={`${ruled ? "min-w-[2.6em] " : ""}shrink-0 text-display font-medium tabular-nums text-text`}
+          >
             {f.value}
           </span>
           <span className="max-w-[24ch] text-body text-text-2">{f.label}</span>
@@ -125,7 +127,8 @@ function FieldBody({ field, number, reduce }: { field: Field; number: number; re
           </p>
         ))}
         {lead !== null && <Figures figures={field.figures} />}
-        {field.flow && <FlowDiagram flow={field.flow} reduce={reduce} />}
+        {/* mt-4 makes 40px above the diagram with the gap; -mb-2 leaves 16px to the Stack row's rule, as every row has. */}
+        {field.flow && <FlowDiagram flow={field.flow} reduce={reduce} className="mt-4 -mb-2" />}
         {field.bullets.length > 0 && <BulletList items={field.bullets} className="max-w-[48ch]" />}
         {field.stack && <StackRow stack={field.stack} />}
       </div>

@@ -8,6 +8,17 @@ import { DURATION, EASE_OUT } from "../../motion";
 const STAGGER = 0.07;
 // An icon column and a text column, so every row's text starts on one edge.
 const ICON_ROW = "grid grid-cols-[1.25rem_1fr] gap-x-3";
+// Every row has a hairline above and the same padding.
+const ROW_CLASS = "border-t border-line py-4";
+// Output rows: icon, verb, name, ownership mark. The verb column (4.5em) fits the longest
+// verb, and is kept even when a row has no verb, so all three names share one left edge.
+const OUTPUT_GRID =
+  "grid grid-cols-[1.25rem_4.5em_minmax(0,1fr)] items-start gap-x-3 sm:grid-cols-[1.25rem_4.5em_minmax(0,1fr)_auto]";
+
+// The icon sits in a box one line tall, so it is centred on the first text line.
+function IconCell({ children }: { children: ReactNode }) {
+  return <span className="flex h-[1.5em] items-center text-text-3">{children}</span>;
+}
 
 const WRAPPER: Variants = {
   hidden: {},
@@ -44,25 +55,37 @@ function labelClass(owner: FlowOutput["owner"]): string {
 
 // Every string is a fragment of the paragraph above, so the diagram is hidden from
 // assistive technology.
-export default function FlowDiagram({ flow, reduce }: { flow: Flow; reduce: boolean }) {
+export default function FlowDiagram({
+  flow,
+  reduce,
+  className: extra = "",
+}: {
+  flow: Flow;
+  reduce: boolean;
+  className?: string;
+}) {
   const { source, intake, core, gate, outputs, ownerLabels } = flow;
   const body = (
     <>
-      <Row reduce={reduce}>
-        <p className="font-medium text-text">{source}</p>
+      <Row reduce={reduce} className={ROW_CLASS}>
+        <p className="text-text">{source}</p>
+        <p className={`${ICON_ROW} mt-2 items-start text-text-3`}>
+          <IconCell>
+            <ArrowDown size={16} />
+          </IconCell>
+          <span>{intake}</span>
+        </p>
       </Row>
-      <Row reduce={reduce} className={`${ICON_ROW} items-center py-3 text-small text-text-3`}>
-        <ArrowDown size={16} />
-        <span>{intake}</span>
-      </Row>
-      <Row reduce={reduce} className="border-t border-b border-line py-5">
+      <Row reduce={reduce} className={ROW_CLASS}>
         <div className="flex flex-wrap items-baseline justify-between gap-x-6">
           <span className="font-medium text-text">{core.label}</span>
-          {core.owner && <span className="text-small text-text-2">{ownerLabels[core.owner]}</span>}
+          {core.owner && <span className="text-text-2">{ownerLabels[core.owner]}</span>}
         </div>
-        <p className="mt-1 text-small text-text-2">{core.detail}</p>
-        <p className={`${ICON_ROW} mt-4 items-baseline text-small`}>
-          <CornerDownRight size={16} className="self-start text-text-3" />
+        <p className="mt-1 text-text-2">{core.detail}</p>
+        <p className={`${ICON_ROW} mt-2 items-start`}>
+          <IconCell>
+            <CornerDownRight size={16} />
+          </IconCell>
           <span>
             <span className="text-text-2">{gate.label}</span>{" "}
             <span className="text-text-3">{gate.verb}</span>
@@ -73,30 +96,32 @@ export default function FlowDiagram({ flow, reduce }: { flow: Flow; reduce: bool
         <Row
           key={o.label}
           reduce={reduce}
-          className={`grid grid-cols-[1.25rem_1fr_auto] items-baseline gap-x-3 py-4 ${
-            i < outputs.length - 1 ? "border-b border-line" : ""
-          }`}
+          className={`${ROW_CLASS} ${i === outputs.length - 1 ? "pb-0" : ""}`}
         >
-          <ArrowRight size={16} className="text-text-3" />
-          <span className="min-w-0 col-span-2 sm:col-span-1">
-            {o.verb && <span className="text-small text-text-3">{o.verb} </span>}
-            <span className={labelClass(o.owner)}>{o.label}</span>
-            {o.after && <span className="text-small text-text-3"> {o.after}</span>}
-          </span>
-          {o.owner && (
-            <span
-              className={`col-start-2 col-span-2 text-small sm:col-start-3 sm:col-span-1 ${
-                o.owner === "self" ? "text-text-2" : "text-text-3"
-              }`}
-            >
-              {ownerLabels[o.owner]}
+          <div className={OUTPUT_GRID}>
+            <IconCell>
+              <ArrowRight size={16} />
+            </IconCell>
+            <span className="text-text-3">{o.verb}</span>
+            <span className="min-w-0">
+              <span className={labelClass(o.owner)}>{o.label}</span>
+              {o.after && <span className="text-text-3"> {o.after}</span>}
             </span>
-          )}
+            {o.owner && (
+              <span
+                className={`col-start-3 sm:col-start-4 ${
+                  o.owner === "self" ? "text-text-2" : "text-text-3"
+                }`}
+              >
+                {ownerLabels[o.owner]}
+              </span>
+            )}
+          </div>
         </Row>
       ))}
     </>
   );
-  const className = "max-w-[48ch] text-body";
+  const className = `max-w-[72ch] text-small ${extra}`;
   if (reduce) {
     return (
       <div aria-hidden="true" data-flow className={className}>
