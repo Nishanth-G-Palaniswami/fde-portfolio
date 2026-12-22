@@ -2,11 +2,10 @@ import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { SITE, UI } from "../content/site";
 import CopyEmail from "./CopyEmail";
-import Key from "./Key";
 import OutLink from "./OutLink";
 import { ARROW_NUDGE, riseOnMount } from "../motion";
 
-// Entrance order: name, role, sentence, actions, availability, then the four key rows.
+// Entrance order: name, role, sentence, actions, availability.
 export default function Opening({ reduce }: { reduce: boolean }) {
   const rise = (index: number) => riseOnMount(reduce, index);
   return (
@@ -43,7 +42,7 @@ export default function Opening({ reduce }: { reduce: boolean }) {
           <span className="sr-only">{UI.newTab}</span>
         </a>
         <CopyEmail />
-        <OutLink href={SITE.linkedinHref} label={UI.linkedin} />
+        <OutLink href={SITE.linkedinHref} label={UI.linkedin} tone="plain" />
       </motion.div>
 
       <motion.p
@@ -53,8 +52,6 @@ export default function Opening({ reduce }: { reduce: boolean }) {
         <span>{SITE.availability}</span>
         <span>{SITE.authorization}</span>
       </motion.p>
-
-      <Key reduce={reduce} firstIndex={5} />
     </section>
   );
 }

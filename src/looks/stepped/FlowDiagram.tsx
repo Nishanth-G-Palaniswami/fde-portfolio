@@ -53,8 +53,8 @@ function labelClass(owner: FlowOutput["owner"]): string {
   return "text-text";
 }
 
-// Every string is a fragment of the paragraph above, so the diagram is hidden from
-// assistive technology.
+// Every string is a fragment of the flow's description, which is in the page for screen
+// readers, so the diagram is hidden from assistive technology.
 export default function FlowDiagram({
   flow,
   reduce,
@@ -81,7 +81,6 @@ export default function FlowDiagram({
           <span className="font-medium text-text">{core.label}</span>
           {core.owner && <span className="text-text-2">{ownerLabels[core.owner]}</span>}
         </div>
-        <p className="mt-1 text-text-2">{core.detail}</p>
         <p className={`${ICON_ROW} mt-2 items-start`}>
           <IconCell>
             <CornerDownRight size={16} />
@@ -122,24 +121,31 @@ export default function FlowDiagram({
     </>
   );
   const className = `max-w-[72ch] text-small ${extra}`;
+  const description = <p className="sr-only">{flow.description}</p>;
   if (reduce) {
     return (
-      <div aria-hidden="true" data-flow className={className}>
-        {body}
-      </div>
+      <>
+        {description}
+        <div aria-hidden="true" data-flow className={className}>
+          {body}
+        </div>
+      </>
     );
   }
   return (
-    <motion.div
-      aria-hidden="true"
-      data-flow
-      className={className}
-      variants={WRAPPER}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.3 }}
-    >
-      {body}
-    </motion.div>
+    <>
+      {description}
+      <motion.div
+        aria-hidden="true"
+        data-flow
+        className={className}
+        variants={WRAPPER}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+      >
+        {body}
+      </motion.div>
+    </>
   );
 }

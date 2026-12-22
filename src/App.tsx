@@ -3,7 +3,6 @@ import { useReducedMotion } from "motion/react";
 import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
 import Education from "./components/Education";
-import LookSwitch from "./components/LookSwitch";
 import Nav from "./components/Nav";
 import Opening from "./components/Opening";
 import SectionBlock from "./components/SectionBlock";
@@ -91,7 +90,6 @@ export default function App() {
           <Contact reduce={reduce} />
         </div>
       </main>
-      <LookSwitch current={look} />
     </>
   );
 }

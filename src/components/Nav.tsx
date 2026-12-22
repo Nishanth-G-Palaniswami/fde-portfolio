@@ -33,7 +33,7 @@ export default function Nav({ reduce }: { reduce: boolean }) {
   return (
     <header
       onKeyDown={onKeyDown}
-      className="fixed inset-x-0 top-0 z-30 border-b border-line bg-bg"
+      className="fixed left-0 right-(--scroll-lock) top-0 z-30 border-b border-line bg-bg"
     >
       <div className="mx-auto flex h-[var(--header-h)] max-w-[120rem] items-center justify-between px-[var(--space-page)]">
         <a

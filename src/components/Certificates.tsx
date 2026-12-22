@@ -24,9 +24,11 @@ export default function Certificates({ reduce }: { reduce: boolean }) {
                 reduce={reduce}
                 image={c.image}
                 title={c.title}
-                meta={[c.kind, c.issuer, c.date === undefined ? undefined : formatDate(c.date)].filter(
+                byline={c.issuer}
+                meta={[c.kind, c.date === undefined ? undefined : formatDate(c.date)].filter(
                   (m): m is string => m !== undefined,
                 )}
+                description={c.description}
                 link={{ href: c.verifyHref, label: UI.verify, name: c.title }}
               />
             </li>

@@ -1,16 +1,16 @@
 import { useRef } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import type { EngagementProps } from "../types";
 import type { Field, Figure, FullEngagement, Photo, ShortEngagement } from "../../content/types";
 import BulletList from "../../components/BulletList";
-import Marker from "../../components/Marker";
 import OutLink from "../../components/OutLink";
 import PhotoFrame from "../../components/PhotoFrame";
 import Reveal from "../../components/Reveal";
 import StackRow from "../../components/StackRow";
-import { useMarker } from "../../useMarker";
 import FlowDiagram from "./FlowDiagram";
+import StepIndex from "./StepIndex";
 import StepStrip from "./StepStrip";
+import { usePinFits } from "./usePinFits";
 import { useStep } from "./useStep";
 
 type Base = FullEngagement | ShortEngagement;
@@ -20,25 +20,51 @@ type Base = FullEngagement | ShortEngagement;
 function Figures({ figures }: { figures: readonly Figure[] }) {
   if (figures.length === 0) return null;
   const last = figures.length - 1;
-  const ruled = figures.length > 1;
+  const [only] = figures;
+  if (figures.length === 1 && only) {
+    return (
+      <div className="max-w-[48ch] text-body">
+        <div className="flex items-baseline-last gap-5">
+          <span className="shrink-0 text-display font-medium tabular-nums text-text">{only.value}</span>
+          <span className="max-w-[24ch] text-body text-text-2">{only.label}</span>
+        </div>
+      </div>
+    );
+  }
+  // The number column is as wide as the widest number, never narrower than 2.6 display ems,
+  // and each row takes both columns as a subgrid, so every label starts on one edge.
   return (
-    <div className="max-w-[48ch] text-body">
+    <div className="grid max-w-[48ch] grid-cols-[minmax(calc(var(--text-display)_*_2.6),max-content)_minmax(0,1fr)] gap-x-5 text-body">
       {figures.map((f, i) => (
         <div
           key={f.value}
-          className={`flex items-baseline-last gap-5 ${
-            ruled ? `border-t border-line py-5 ${i === last ? "border-b" : ""}` : ""
+          className={`col-span-2 grid grid-cols-subgrid items-baseline-last border-t border-line py-5 ${
+            i === last ? "border-b" : ""
           }`}
         >
-          <span
-            className={`${ruled ? "min-w-[2.6em] " : ""}shrink-0 text-display font-medium tabular-nums text-text`}
-          >
-            {f.value}
-          </span>
+          <span className="text-display font-medium tabular-nums text-text">{f.value}</span>
           <span className="max-w-[24ch] text-body text-text-2">{f.label}</span>
         </div>
       ))}
     </div>
+  );
+}
+
+// Scroll margin of a step's top, so a jump lands it below the header (and the step strip).
+// The strip shows below 1024px, and at every width when the column is not pinned.
+const STEP_SCROLL_MARGIN_PINNED =
+  "scroll-mt-[calc(var(--header-h)+var(--space-lead)+2.25rem)] lg:scroll-mt-[calc(var(--header-h)+var(--space-lead))]";
+const STEP_SCROLL_MARGIN_UNPINNED = "scroll-mt-[calc(var(--header-h)+var(--space-lead)+2.25rem)]";
+
+function StepHeading({ number, label }: { number: number; label: string }) {
+  return (
+    <h4
+      data-jump-focus
+      tabIndex={-1}
+      className="flex items-baseline gap-4 text-body font-semibold text-text"
+    >
+      <span className="tabular-nums text-text-3">{number}</span> <span>{label}</span>
+    </h4>
   );
 }
 
@@ -63,17 +89,42 @@ function Heading({ engagement }: { engagement: Base }) {
 }
 
 // Every engagement's name stays beside its content from 1024px, full layout or short.
-function Pinned({ engagement, children }: { engagement: Base; children?: ReactNode }) {
+// It is pinned only while it fits in the window.
+function Pinned({
+  engagement,
+  pinned,
+  ref,
+  children,
+}: {
+  engagement: Base;
+  pinned: boolean;
+  ref: RefObject<HTMLDivElement | null>;
+  children?: ReactNode;
+}) {
+  const backing = engagement.backing ?? [];
   return (
     <div
+      ref={ref}
       data-sticky
-      className="lg:sticky lg:top-[calc(var(--header-h)+var(--space-lead))] lg:col-span-4 lg:self-start"
+      data-pinned={pinned ? "true" : "false"}
+      className={`lg:col-span-4 lg:self-start ${
+        pinned ? "lg:sticky lg:top-[calc(var(--header-h)+var(--space-lead))]" : ""
+      }`}
     >
       <Heading engagement={engagement} />
       {engagement.employmentType && (
         <p className="mt-1 text-small text-text-2">{engagement.employmentType}</p>
       )}
       {engagement.summary && <p className="mt-4 text-body text-text-2">{engagement.summary}</p>}
+      {backing.length > 0 && (
+        <div data-backing className="mt-3 flex flex-col gap-1">
+          {backing.map((line) => (
+            <p key={line.text} className="text-balance text-body text-text">
+              {line.href ? <OutLink href={line.href} label={line.text} tone="plain" wrap /> : line.text}
+            </p>
+          ))}
+        </div>
+      )}
       <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small text-text-2">
         <span>
           {engagement.current && (
@@ -96,39 +147,45 @@ function Pinned({ engagement, children }: { engagement: Base; children?: ReactNo
 }
 
 function FieldBody({ field, number, reduce }: { field: Field; number: number; reduce: boolean }) {
-  const [first, ...others] = field.paragraphs;
-  let lead: string | null = null;
-  let firstRest: string | null = first ?? null;
-  if (first !== undefined) {
-    const cut = first.indexOf(". ");
-    if (cut >= 0 && cut + 1 <= 140) {
-      lead = first.slice(0, cut + 1);
-      const rest = first.slice(cut + 1).trim();
-      firstRest = rest.length > 0 ? rest : null;
-    }
-  }
+  const lead = field.lead ?? null;
   return (
     <>
-      <h4
-        data-jump-focus
-        tabIndex={-1}
-        className="flex items-baseline gap-4 text-body font-medium text-text"
-      >
-        <span className="tabular-nums text-text-3">{number}</span>{" "}
-        <span>{field.label}</span>
-      </h4>
+      <StepHeading number={number} label={field.label} />
       <div className="mt-4 flex flex-col gap-6">
         {lead === null && <Figures figures={field.figures} />}
-        {lead && <p className="max-w-[26ch] text-heading font-medium text-text">{lead}</p>}
-        {firstRest && <p className="max-w-[48ch] text-body text-text-2">{firstRest}</p>}
-        {others.map((p) => (
+        {lead && (
+          // The cap sits on a body-size wrapper: ch is measured on the element's own font size.
+          <div className="max-w-[48ch]">
+            <p className="text-lead font-medium text-text">{lead}</p>
+          </div>
+        )}
+        {field.paragraphs.map((p) => (
           <p key={p} className="max-w-[48ch] text-body text-text-2">
             {p}
           </p>
         ))}
+        {field.ask && (
+          <dl data-ask className="max-w-[48ch]">
+            <div>
+              <dt className="text-body font-medium text-text">{field.ask.label}</dt>
+              <dd className="mt-1 text-body text-text-2">{field.ask.text}</dd>
+            </div>
+          </dl>
+        )}
         {lead !== null && <Figures figures={field.figures} />}
+        {field.photo && <PhotoBlock photo={field.photo} reduce={reduce} />}
         {/* mt-4 makes 40px above the diagram with the gap; -mb-2 leaves 16px to the Stack row's rule, as every row has. */}
         {field.flow && <FlowDiagram flow={field.flow} reduce={reduce} className="mt-4 -mb-2" />}
+        {field.areas && field.areas.length > 0 && (
+          <dl data-areas className="flex max-w-[48ch] flex-col gap-6">
+            {field.areas.map((a) => (
+              <div key={a.label}>
+                <dt className="text-body font-medium text-text">{a.label}</dt>
+                <dd className="mt-1 text-body text-text-2">{a.text}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {field.bullets.length > 0 && <BulletList items={field.bullets} className="max-w-[48ch]" />}
         {field.stack && <StackRow stack={field.stack} />}
       </div>
@@ -138,13 +195,14 @@ function FieldBody({ field, number, reduce }: { field: Field; number: number; re
 
 function FullLayout({ engagement, reduce }: { engagement: FullEngagement; reduce: boolean }) {
   const ref = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const pinned = usePinFits(pinRef);
+  const stepMargin = pinned ? STEP_SCROLL_MARGIN_PINNED : STEP_SCROLL_MARGIN_UNPINNED;
   const { fields } = engagement;
   const { current, inside } = useStep(
     ref,
     fields.map((f) => f.anchor),
   );
-  const listRef = useRef<HTMLElement>(null);
-  const marker = useMarker(listRef, current);
   const currentField = fields[current];
   if (!currentField) throw new Error(`Engagement ${engagement.id}: no field at step ${current}`);
 
@@ -154,44 +212,18 @@ function FullLayout({ engagement, reduce }: { engagement: FullEngagement; reduce
       id={engagement.id}
       className="scroll-mt-[var(--header-h)] lg:grid lg:grid-cols-12 lg:gap-x-12"
     >
-      <Pinned engagement={engagement}>
-        <nav
-          ref={listRef}
-          data-step-index
-          aria-labelledby={`${engagement.id}-title`}
-          className="relative mt-10 hidden lg:block"
-        >
-          <ol className="text-body">
-            {fields.map((f, i) => (
-              <li key={f.id}>
-                <a
-                  href={`#${f.anchor}`}
-                  aria-current={i === current ? "step" : undefined}
-                  className={`tx flex min-h-11 items-center gap-4 ${
-                    i === current ? "font-medium text-text" : "text-text-3 hover:text-text"
-                  }`}
-                >
-                  <span
-                    className={`w-6 shrink-0 tabular-nums ${i === current ? "text-accent" : ""}`}
-                  >
-                    {i + 1}
-                  </span>{" "}
-                  <span data-marker-item>{f.label}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          {marker && <Marker box={marker} reduce={reduce} />}
-        </nav>
+      <Pinned engagement={engagement} pinned={pinned} ref={pinRef}>
+        <StepIndex
+          titleId={`${engagement.id}-title`}
+          steps={fields}
+          current={current}
+          reduce={reduce}
+        />
       </Pinned>
       <div className="mt-12 lg:col-span-7 lg:col-start-6 lg:mt-0">
         <div className="flex flex-col gap-[var(--space-step)]">
           {fields.map((f, i) => (
-            <div
-              key={f.id}
-              id={f.anchor}
-              className="scroll-mt-[calc(var(--header-h)+var(--space-lead)+2.25rem)] lg:scroll-mt-[calc(var(--header-h)+var(--space-lead))]"
-            >
+            <div key={f.id} id={f.anchor} className={stepMargin}>
               <Reveal reduce={reduce}>
                 <FieldBody field={f} number={i + 1} reduce={reduce} />
               </Reveal>
@@ -204,48 +236,77 @@ function FullLayout({ engagement, reduce }: { engagement: FullEngagement; reduce
           </Reveal>
         )}
       </div>
-      <StepStrip inside={inside} current={current} total={fields.length} label={currentField.label} />
+      <StepStrip inside={inside} current={current} total={fields.length} label={currentField.label} company={engagement.company} wide={!pinned} />
     </article>
   );
 }
 
 function ShortLayout({ engagement, reduce }: { engagement: ShortEngagement; reduce: boolean }) {
   const hasBrought = engagement.broughtBack.length > 0;
+  const ref = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const pinned = usePinFits(pinRef);
+  const stepMargin = pinned ? STEP_SCROLL_MARGIN_PINNED : STEP_SCROLL_MARGIN_UNPINNED;
+  const steps = [
+    { anchor: `${engagement.id}-owned`, label: engagement.ownedLabel },
+    { anchor: `${engagement.id}-brought-back`, label: engagement.broughtBackLabel },
+  ];
+  const { current, inside } = useStep(
+    ref,
+    steps.map((s) => s.anchor),
+  );
+  const currentStep = steps[current];
+  if (!currentStep) throw new Error(`Engagement ${engagement.id}: no step at ${current}`);
+  const [owned, broughtBack] = steps;
+  if (!owned || !broughtBack) throw new Error(`Engagement ${engagement.id}: steps missing`);
   return (
     <article
+      ref={ref}
       id={engagement.id}
       className="scroll-mt-[var(--header-h)] lg:grid lg:grid-cols-12 lg:gap-x-12"
     >
-      <Pinned engagement={engagement} />
+      <Pinned engagement={engagement} pinned={pinned} ref={pinRef}>
+        <StepIndex
+          titleId={`${engagement.id}-title`}
+          steps={steps}
+          current={current}
+          reduce={reduce}
+        />
+      </Pinned>
       <div className="mt-12 flex flex-col gap-[var(--space-step)] lg:col-span-7 lg:col-start-6 lg:mt-0">
-        <Reveal reduce={reduce}>
-          <h4 className="text-body font-medium text-text">{engagement.ownedLabel}</h4>
-          <div className="mt-4">
-            <BulletList items={engagement.owned} className="max-w-[48ch]" />
-            <StackRow stack={engagement.stack} className="mt-6" />
-          </div>
-        </Reveal>
-        <Reveal reduce={reduce}>
-          <h4 className="text-body font-medium text-text">{engagement.broughtBackLabel}</h4>
-          <div className="mt-4">
-            {engagement.broughtBack.map((line) => (
-              <p key={line} className="max-w-[24ch] text-heading font-medium text-text">
-                {line}
-              </p>
-            ))}
-            {engagement.figures.length > 0 && (
-              <div className={hasBrought ? "mt-6" : ""}>
-                <Figures figures={engagement.figures} />
-              </div>
-            )}
-            {engagement.photo && (
-              <div className="mt-8">
-                <PhotoBlock photo={engagement.photo} reduce={reduce} />
-              </div>
-            )}
-          </div>
-        </Reveal>
+        <div id={owned.anchor} className={stepMargin}>
+          <Reveal reduce={reduce}>
+            <StepHeading number={1} label={owned.label} />
+            <div className="mt-4">
+              <BulletList items={engagement.owned} className="max-w-[48ch]" />
+              <StackRow stack={engagement.stack} className="mt-6" />
+            </div>
+          </Reveal>
+        </div>
+        <div id={broughtBack.anchor} className={stepMargin}>
+          <Reveal reduce={reduce}>
+            <StepHeading number={2} label={broughtBack.label} />
+            <div className="mt-4">
+              {engagement.broughtBack.map((line) => (
+                <div key={line} className="max-w-[48ch]">
+                  <p className="text-lead font-medium text-text">{line}</p>
+                </div>
+              ))}
+              {engagement.figures.length > 0 && (
+                <div className={hasBrought ? "mt-6" : ""}>
+                  <Figures figures={engagement.figures} />
+                </div>
+              )}
+              {engagement.photo && (
+                <div className="mt-8">
+                  <PhotoBlock photo={engagement.photo} reduce={reduce} />
+                </div>
+              )}
+            </div>
+          </Reveal>
+        </div>
       </div>
+      <StepStrip inside={inside} current={current} total={steps.length} label={currentStep.label} company={engagement.company} wide={!pinned} />
     </article>
   );
 }

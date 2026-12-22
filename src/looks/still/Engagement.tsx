@@ -22,6 +22,15 @@ function HeadingRow({ engagement }: { engagement: EngagementData }) {
         {engagement.summary ? (
           <p className="mt-4 max-w-[62ch] text-body text-text-2">{engagement.summary}</p>
         ) : null}
+        {engagement.backing && engagement.backing.length > 0 ? (
+          <div data-backing className="mt-3 flex max-w-[62ch] flex-col gap-1">
+            {engagement.backing.map((line) => (
+              <p key={line.text} className="text-balance text-body text-text">
+                {line.href ? <OutLink href={line.href} label={line.text} tone="plain" wrap /> : line.text}
+              </p>
+            ))}
+          </div>
+        ) : null}
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-small text-text-2">
           <span>{engagement.period}</span>
           {engagement.location ? <span>{engagement.location}</span> : null}
@@ -92,12 +101,33 @@ export default function Engagement({ engagement, reduce }: EngagementProps) {
           <>
             {engagement.fields.map((field) => (
               <Row key={field.id} id={field.anchor} label={field.label}>
+                {field.lead ? (
+                  <p className="max-w-[24ch] text-heading font-medium text-text">{field.lead}</p>
+                ) : null}
                 {field.paragraphs.map((p) => (
                   <p key={p} className="max-w-[70ch] text-body text-text-2">
                     {p}
                   </p>
                 ))}
+                {field.ask ? (
+                  <div className="max-w-[70ch]">
+                    <p className="text-body font-medium text-text">{field.ask.label}</p>
+                    <p className="text-body text-text-2">{field.ask.text}</p>
+                  </div>
+                ) : null}
                 <Figures figures={field.figures} />
+                {field.photo ? <Photograph photo={field.photo} reduce={reduce} /> : null}
+                {field.flow ? (
+                  <p className="max-w-[70ch] text-body text-text-2">{field.flow.description}</p>
+                ) : null}
+                {field.areas
+                  ? field.areas.map((area) => (
+                      <div key={area.label} className="max-w-[70ch]">
+                        <p className="text-body font-medium text-text">{area.label}</p>
+                        <p className="text-body text-text-2">{area.text}</p>
+                      </div>
+                    ))
+                  : null}
                 {field.bullets.length > 0 ? (
                   <BulletList items={field.bullets} className="max-w-[70ch]" />
                 ) : null}

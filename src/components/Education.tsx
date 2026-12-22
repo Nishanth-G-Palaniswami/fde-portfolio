@@ -15,6 +15,7 @@ export default function Education({ reduce }: { reduce: boolean }) {
                 reduce={reduce}
                 title={e.degree}
                 meta={[e.school, e.period]}
+                highlight={e.highlight}
                 detail={e.detail}
                 link={e.link && { href: e.link.href, label: e.link.label, name: e.degree }}
               />

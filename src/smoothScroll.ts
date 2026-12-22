@@ -10,10 +10,27 @@ import { DURATION, SCROLL_LERP, easeOutExpo } from "./motion";
 // marked data-jump-focus, else the target itself), as a native anchor jump would.
 // Under reduced motion none of this runs: Lenis's own reduced-motion mode still
 // eases each wheel step over about 100ms, so the browser's scrolling is used instead.
+
+// The one running instance, so an image's full view can hold the page still while it is open.
+let active: Lenis | null = null;
+
+// Ends a glide where it is and ignores the wheel until resumeSmoothScroll. Hiding the page's
+// overflow does not do this: a glide already in flight keeps moving the page. A paused
+// instance cancels wheel events, so every pause needs its resume. Under reduced motion no
+// instance runs and there is nothing to pause.
+export function pauseSmoothScroll(): void {
+  active?.stop();
+}
+
+export function resumeSmoothScroll(): void {
+  active?.start();
+}
+
 export function useSmoothScroll(reduce: boolean): void {
   useEffect(() => {
     if (reduce) return undefined;
     const lenis = new Lenis({ autoRaf: true, lerp: SCROLL_LERP, allowNestedScroll: true });
+    active = lenis;
 
     const onClick = (event: MouseEvent): void => {
       if (event.defaultPrevented || event.button !== 0) return;
@@ -46,6 +63,7 @@ export function useSmoothScroll(reduce: boolean): void {
 
     return () => {
       document.removeEventListener("click", onClick);
+      if (active === lenis) active = null;
       lenis.destroy();
     };
   }, [reduce]);
