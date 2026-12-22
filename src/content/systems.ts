@@ -7,9 +7,10 @@ import type { SystemEntry } from "./types";
 // and third lines were in the old site's source but never shown on the live page; the
 // owner approved showing them on 2026-12-19. On 2026-12-21 he cut one clause from
 // Second Brain's paragraph (the guardrail count, the retrieval and draft-only), which
-// its lines below already state. On 2026-12-22 he chose two changes to Second Brain:
-// a third line on the retrieval eval (its facts are in the public repo's README), and
-// the Stack row without MCP, which the repo does not use.
+// its lines below already state. On 2026-12-22 he chose three changes: Second Brain
+// gains a third line on the retrieval eval (its facts are in the public repo's README)
+// and its Stack row loses MCP, which the repo does not use; RoBERTa + LoRA's paragraph
+// loses its comparison with a full fine-tune, which that repo's README says was not run.
 export const SYSTEMS: readonly SystemEntry[] = [
   {
     id: "second-brain",
@@ -21,7 +22,7 @@ export const SYSTEMS: readonly SystemEntry[] = [
     bullets: [
       "19 deterministic guardrails across 5 permission boundaries, CI-regression-tested after a prompt-injection bypass",
       "Hybrid local RAG over an Obsidian vault: sqlite-vec + SQLite FTS5 with local ONNX embeddings (fastembed); credentials never enter the LLM context",
-      "A retrieval eval (30 dev questions, 15 held out) compares keyword, vector and hybrid search. It caught three bugs first, one of which made keyword search return nothing for 28 of 30 questions; each fix has a regression test",
+      "A retrieval eval (30 dev questions, 15 held out) caught three bugs before any score could be trusted; each fix has a regression test",
       "Diff-gated scheduler runs every 30 min during work hours and invokes the LLM only on new signal",
       "Advisor mode: every outbound artifact lands in drafts/active/ for review; the agent never sends, pushes or deletes",
     ],
@@ -86,7 +87,7 @@ export const SYSTEMS: readonly SystemEntry[] = [
     label: "Fine-tuning · 2025",
     descriptor: "Parameter-Efficient Text Classification",
     paragraph:
-      "Fine-tuned RoBERTa-base for 4-way news topic classification (AG News) using LoRA adapters, matching near-full-fine-tune accuracy while training under 1% of the model's weights. NYU Deep Learning group project.",
+      "Fine-tuned RoBERTa-base for 4-way news topic classification (AG News) using LoRA adapters, training under 1% of the model's weights. NYU Deep Learning group project.",
     bullets: [
       "94.8% test accuracy on the AG News test split",
       "999K of 125.6M parameters trained (0.80%)",
