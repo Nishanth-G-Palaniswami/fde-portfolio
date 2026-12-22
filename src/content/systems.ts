@@ -1,13 +1,15 @@
 import type { SystemEntry } from "./types";
 
-// Builds outside his jobs, in the live site's order and wording (nishanth-portfolio at
-// 1b12202). None was built at Got2eat, SAIL or Tagwebs. InterVoiceAI is a hackathon
-// team build and RoBERTa + LoRA an NYU group project, as their paragraphs say.
-// voicebot's second to fourth lines and RoBERTa + LoRA's second and third lines were
-// in the old site's source but never shown on the live page; the owner approved
-// showing them on 2026-12-19. On 2026-12-21 he cut one clause from Second Brain's
-// paragraph (the guardrail count, the retrieval and draft-only), which its lines below
-// already state.
+// Builds outside his jobs, in the live site's order and, except where noted here, its
+// wording (nishanth-portfolio at 1b12202). None was built at Got2eat, SAIL or Tagwebs.
+// InterVoiceAI is a hackathon team build and RoBERTa + LoRA an NYU group project, as
+// their paragraphs say. voicebot's second to fourth lines and RoBERTa + LoRA's second
+// and third lines were in the old site's source but never shown on the live page; the
+// owner approved showing them on 2026-12-19. On 2026-12-21 he cut one clause from
+// Second Brain's paragraph (the guardrail count, the retrieval and draft-only), which
+// its lines below already state. On 2026-12-22 he chose two changes to Second Brain:
+// a third line on the retrieval eval (its facts are in the public repo's README), and
+// the Stack row without MCP, which the repo does not use.
 export const SYSTEMS: readonly SystemEntry[] = [
   {
     id: "second-brain",
@@ -19,10 +21,11 @@ export const SYSTEMS: readonly SystemEntry[] = [
     bullets: [
       "19 deterministic guardrails across 5 permission boundaries, CI-regression-tested after a prompt-injection bypass",
       "Hybrid local RAG over an Obsidian vault: sqlite-vec + SQLite FTS5 with local ONNX embeddings (fastembed); credentials never enter the LLM context",
+      "A retrieval eval (30 dev questions, 15 held out) compares keyword, vector and hybrid search. It caught three bugs first, one of which made keyword search return nothing for 28 of 30 questions; each fix has a regression test",
       "Diff-gated scheduler runs every 30 min during work hours and invokes the LLM only on new signal",
       "Advisor mode: every outbound artifact lands in drafts/active/ for review; the agent never sends, pushes or deletes",
     ],
-    stack: "Python · Claude Agent SDK · MCP · sqlite-vec · fastembed (ONNX)",
+    stack: "Python · Claude Agent SDK · sqlite-vec · fastembed (ONNX)",
     code: { label: "Code", href: "https://github.com/Nishanth-G-Palaniswami/second-brain" },
     layout: "full",
   },
