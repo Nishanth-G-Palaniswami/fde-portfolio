@@ -11,6 +11,12 @@ import type { SystemEntry } from "./types";
 // gains a third line on the retrieval eval (its facts are in the public repo's README)
 // and its Stack row loses MCP, which the repo does not use; RoBERTa + LoRA's paragraph
 // loses its comparison with a full fine-tune, which that repo's README says was not run.
+// On 2026-12-23 he asked for Right on Cue as its own entry. It is not on the live site:
+// he approved its wording (three result lines, the take-home sentence that names the role
+// and not the company) and its place, second, after the lines were measured on the page.
+// Each sentence is backed by the README or docs/report.md of the repo its Code link opens.
+// The same day he asked for the last two entries at a larger, standard text size, so
+// voicebot and RoBERTa + LoRA are full entries too; no entry uses the compact row now.
 export const SYSTEMS: readonly SystemEntry[] = [
   {
     id: "second-brain",
@@ -28,6 +34,25 @@ export const SYSTEMS: readonly SystemEntry[] = [
     ],
     stack: "Python · Claude Agent SDK · sqlite-vec · fastembed (ONNX)",
     code: { label: "Code", href: "https://github.com/Nishanth-G-Palaniswami/second-brain" },
+    layout: "full",
+  },
+  {
+    id: "right-on-cue",
+    name: "Right on Cue",
+    label: "LLM Evaluation · 2026",
+    descriptor: "Next-Turn Evaluation of a Virtual Recruiter",
+    paragraph:
+      "Gives three models the same partial recruiter call, has each write the recruiter's next reply, and shows the evidence behind every score. Built as a take-home for a forward-deployed engineer role; it ends in a report that recommends a model and prompt to pilot.",
+    bullets: [
+      "Each case's expected behaviour was committed before any reply was generated, held-out cases included",
+      "A fixed LLM judge scores four dimensions; code checks every quote it gives against the reply and transcript, and makes the pass/fail decision",
+      "The report states its limits: AI-assisted labels from one reviewer, two samples per model per case, and judge revisions tested and not adopted",
+    ],
+    stack: "Python · OpenAI and Gemini APIs · Streamlit · pytest",
+    code: {
+      label: "Code",
+      href: "https://github.com/Nishanth-G-Palaniswami/take2-right-on-cue",
+    },
     layout: "full",
   },
   {
@@ -79,7 +104,7 @@ export const SYSTEMS: readonly SystemEntry[] = [
     ],
     stack: "Python · faster-whisper (int8) · Ollama · CUDA",
     code: { label: "Code", href: "https://github.com/Nishanth-G-Palaniswami/voicebot" },
-    layout: "compact",
+    layout: "full",
   },
   {
     id: "roberta-lora",
@@ -98,6 +123,6 @@ export const SYSTEMS: readonly SystemEntry[] = [
       label: "Code",
       href: "https://github.com/Nishanth-G-Palaniswami/lora-roberta-agnews",
     },
-    layout: "compact",
+    layout: "full",
   },
 ];
