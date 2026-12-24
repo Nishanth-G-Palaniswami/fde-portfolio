@@ -1,12 +1,15 @@
 import type { NavItem } from "./types";
 
-// Opening text is the live site's (nishanth-portfolio at 1b12202), except that the
-// owner removed "ON AIR" on 2026-12-19.
+// Opening text is the live site's (nishanth-portfolio at 1b12202), with two changes by
+// the owner: he removed "ON AIR" on 2026-12-19, and on 2026-12-24 he chose a new last
+// clause for the sentence ("and tests built from real failures"; the live site's reads
+// "and the tests that keep both honest"). index.html's no-script fallback holds the same
+// sentence.
 export const SITE = {
   name: "Nishanth G Palaniswami",
   role: "AI Engineer · LLM Agents & Data Pipelines",
   thesis:
-    "I build systems that have to be right, not just impressive: agentic AI systems, audit-ready data pipelines, and the tests that keep both honest. NYU MSCE '26 · AI Engineer @ got2eat · previously SAIL GTX.",
+    "I build systems that have to be right, not just impressive: agentic AI systems, audit-ready data pipelines, and tests built from real failures. NYU MSCE '26 · AI Engineer @ got2eat · previously SAIL GTX.",
   availability: "Open to full-time roles",
   authorization: "US work-authorized · F-1 OPT, STEM-OPT eligible",
   email: "ng3124@nyu.edu",
