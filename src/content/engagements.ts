@@ -8,6 +8,10 @@ import type { Engagement, FullEngagement, ShortEngagement } from "./types";
 // employment type "Internship", for SAIL and Tagwebs), and Got2eat's employment type
 // ("Internship") and location ("Hybrid · New York, NY"). On 2026-12-21 he replaced the
 // second paragraph of SAIL's first step with a shorter one in his own words.
+// On 2026-12-24 the steps took one format (an opening line or results, then prose) and
+// Work lost its bulleted lists: SAIL's "What I owned" paragraphs and diagram, the two
+// "What I brought back" fields and Tagwebs's "What I owned" changed, in words the owner
+// chose that day. The live site's bullets named above survive only as those sentences.
 
 // Got2eat: four fields. The Base44 photo belongs to "What I brought back".
 const GOT2EAT: FullEngagement = {
@@ -84,11 +88,10 @@ const GOT2EAT: FullEngagement = {
       anchor: "got2eat-brought-back",
       label: FIELD_LABELS["brought-back"],
       lead: "Base44 Accelerator Champions · Top 2 of 44",
-      paragraphs: [],
-      bullets: [
-        "Live at got2eat.app and on iOS through TestFlight",
-        "Booking, cancellation and recovery workflows covered by regression tests, with the core paths walked on a hosted test build",
+      paragraphs: [
+        "Live at got2eat.app and on iOS through TestFlight. Booking, cancellation and recovery workflows covered by regression tests, with the core paths walked on a hosted test build.",
       ],
+      bullets: [],
       figures: [],
       photo: {
         src: "/photos/base44-demo-day.jpg",
@@ -139,30 +142,27 @@ const SAIL: FullEngagement = {
       label: FIELD_LABELS.owned,
       lead: "Owned the HTS revision engine end to end: schema, ingestion, the full release history, golden tests, normalized change detection.",
       paragraphs: [
-        "Solely built the duty-calculation pipeline (Python, SQLite, Parquet, FastAPI) and the Product DNA store; co-built (with the CTO) the HTS classification model on top: training data curation, model, inference pipeline, evaluation loops.",
+        "Solely built the duty-calculation pipeline (Python, SQLite, Parquet, FastAPI) and the Product DNA store.",
+        "Co-built (with the CTO) the HTS classification model on top: training data curation, model, inference pipeline, evaluation loops. It serves production traffic for international-trade customers.",
         "In the team’s rate tracker: validation harnesses and golden cases for tariff stacking, written in the team’s R stack.",
       ],
       bullets: [],
       figures: [],
-      // Every string is a fragment of the flow's description. The ownership marks follow the
-      // "What I owned" paragraph (engine owned end to end, duty-calculation pipeline solely
-      // built) and the stack line's "(team platform)".
+      // Every string is a fragment of the flow's description, ignoring letter case. The
+      // diagram carries no ownership marks since the owner's redraw of 2026-12-24.
       flow: {
         description:
           "A deterministic revision engine (Python and SQL over SQLite and Parquet, served through FastAPI) ingests and versions every HTS revision, surfaces normalized changes between any two revisions, and powers downstream duty calculation; golden tests, pytest and GitHub Actions gate every release, and the team’s DuckDB and Supabase layer consumes the output.",
-        source: "Every HTS revision",
-        intake: "ingests and versions",
-        core: {
-          label: "Revision engine",
-          owner: "self",
-        },
-        gate: { label: "Golden tests, pytest and GitHub Actions", verb: "gate every release" },
-        outputs: [
-          { verb: "surfaces", label: "Normalized changes between any two revisions" },
-          { verb: "powers", label: "Downstream duty calculation", owner: "self" },
-          { label: "The team’s DuckDB and Supabase layer", after: "consumes the output", owner: "team" },
+        core: "Revision engine",
+        does: [
+          "ingests and versions every HTS revision",
+          "surfaces normalized changes between any two revisions",
+          "powers downstream duty calculation",
         ],
-        ownerLabels: { self: FIELD_LABELS.owned, team: "Team platform" },
+        lines: [
+          "Golden tests, pytest and GitHub Actions gate every release",
+          "The team’s DuckDB and Supabase layer consumes the output",
+        ],
       },
       stack:
         "Python · SQL · SQLite · Parquet · FastAPI · pytest · GitHub Actions · DuckDB + Supabase (team platform) · R (validation harnesses)",
@@ -184,8 +184,9 @@ const SAIL: FullEngagement = {
       label: FIELD_LABELS["brought-back"],
       paragraphs: [],
       // The figure labels are made from the live site's impact lines; the owner set the 95%
-      // label on 2026-12-19. A number shown large is not repeated in a line below.
-      bullets: ["Co-built HTS classifier serving production traffic for international-trade customers"],
+      // label on 2026-12-19. A number shown large is not repeated in a line below. The
+      // classifier line moved into "What I owned" on 2026-12-24, so this step is numbers only.
+      bullets: [],
       figures: [
         { value: "166", label: "HTS releases tracked, Jan 2018 to May 2026" },
         { value: "95%", label: "HTS revision engine accuracy" },
@@ -208,7 +209,9 @@ const SAIL: FullEngagement = {
 };
 
 // Figure labels are the number clauses cut from the lines beside them. The 25% label was
-// reworded by the owner on 2026-12-21 ("reduction in" for "reducing").
+// reworded by the owner on 2026-12-21 ("reduction in" for "reducing"). On 2026-12-24 the
+// four "What I owned" lines became an opening line and one paragraph; the paragraph says
+// "their" where the second line repeated "15+ Python/Django + REST API web apps".
 const TAGWEBS: ShortEngagement = {
   layout: "short",
   id: "tagwebs",
@@ -219,11 +222,9 @@ const TAGWEBS: ShortEngagement = {
   location: "Hybrid · Coimbatore, India",
   summary: "A web agency in Coimbatore building for clients in the US, UK, Canada, Germany and India.",
   ownedLabel: FIELD_LABELS.owned,
+  ownedLead: "Built 15+ full-stack Python/Django web projects, including Edliy.com, an EdTech platform.",
   owned: [
-    "Built 15+ full-stack Python/Django web projects, including Edliy.com, an EdTech platform",
-    "Automated CI/CD pipelines for 15+ Python/Django + REST API web apps",
-    "Managed AWS EC2/S3 backends with CloudWatch monitoring, sustaining 99% uptime",
-    "On Edliy the client’s team drove sales; the technical onboarding was mine: school, teacher and class accounts",
+    "Automated their CI/CD pipelines and managed the AWS EC2/S3 backends with CloudWatch monitoring, sustaining 99% uptime. On Edliy the client’s team drove sales; the technical onboarding was mine: school, teacher and class accounts.",
   ],
   broughtBackLabel: FIELD_LABELS["brought-back"],
   broughtBack: [],

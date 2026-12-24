@@ -26,26 +26,16 @@ export type Figure = {
   label: string;
 };
 
-/** Who a part of a system belongs to, where the page's own sentences say so. */
-export type FlowOwner = "self" | "team";
-export type FlowOutput = {
-  /** What the core does to this output; shown before its name. */
-  verb?: string;
-  label: string;
-  /** Words that follow the name, when the output is the subject of the source sentence. */
-  after?: string;
-  owner?: FlowOwner;
-};
-/** A small system diagram. Every string is a fragment of its description. */
+/** A small system diagram. Every string is a fragment of its description, ignoring letter case. */
 export type Flow = {
   /** The sentence the diagram draws; read by screen readers in place of the diagram. */
   description: string;
-  source: string;
-  intake: string;
-  core: { label: string; owner?: FlowOwner };
-  gate: { label: string; verb: string };
-  outputs: readonly FlowOutput[];
-  ownerLabels: Readonly<Record<FlowOwner, string>>;
+  /** The engine's name. */
+  core: string;
+  /** Phrases that read on from the name. */
+  does: readonly string[];
+  /** Full lines under it. */
+  lines: readonly string[];
 };
 
 export type FieldId = "walked-into" | "owned" | "had-to-solve" | "brought-back";
@@ -110,6 +100,9 @@ export type FullEngagement = EngagementBase & {
 export type ShortEngagement = EngagementBase & {
   layout: "short";
   ownedLabel: string;
+  /** The opening line of what was owned, shown at lead size. */
+  ownedLead: string;
+  /** The paragraphs under it. */
   owned: readonly string[];
   broughtBackLabel: string;
   /** Result lines that are not figures, such as an award. */

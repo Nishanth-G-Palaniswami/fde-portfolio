@@ -104,6 +104,7 @@ export default function Engagement({ engagement, reduce }: EngagementProps) {
                 {field.lead ? (
                   <p className="max-w-[24ch] text-heading font-medium text-text">{field.lead}</p>
                 ) : null}
+                {field.photo ? <Photograph photo={field.photo} reduce={reduce} /> : null}
                 {field.paragraphs.map((p) => (
                   <p key={p} className="max-w-[70ch] text-body text-text-2">
                     {p}
@@ -116,7 +117,6 @@ export default function Engagement({ engagement, reduce }: EngagementProps) {
                   </div>
                 ) : null}
                 <Figures figures={field.figures} />
-                {field.photo ? <Photograph photo={field.photo} reduce={reduce} /> : null}
                 {field.flow ? (
                   <p className="max-w-[70ch] text-body text-text-2">{field.flow.description}</p>
                 ) : null}
@@ -146,7 +146,12 @@ export default function Engagement({ engagement, reduce }: EngagementProps) {
         ) : (
           <>
             <Row label={engagement.ownedLabel}>
-              <BulletList items={engagement.owned} className="max-w-[70ch]" />
+              <p className="max-w-[24ch] text-heading font-medium text-text">{engagement.ownedLead}</p>
+              {engagement.owned.map((p) => (
+                <p key={p} className="max-w-[70ch] text-body text-text-2">
+                  {p}
+                </p>
+              ))}
               <p className="text-small text-text-3">{engagement.stack}</p>
             </Row>
             <Row label={engagement.broughtBackLabel}>

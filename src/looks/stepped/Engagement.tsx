@@ -159,6 +159,8 @@ function FieldBody({ field, number, reduce }: { field: Field; number: number; re
             <p className="text-lead font-medium text-text">{lead}</p>
           </div>
         )}
+        {/* The photo follows the opening line, so an award line is read with its picture before the prose. */}
+        {field.photo && <PhotoBlock photo={field.photo} reduce={reduce} />}
         {field.paragraphs.map((p) => (
           <p key={p} className="max-w-[48ch] text-body text-text-2">
             {p}
@@ -173,7 +175,6 @@ function FieldBody({ field, number, reduce }: { field: Field; number: number; re
           </dl>
         )}
         {lead !== null && <Figures figures={field.figures} />}
-        {field.photo && <PhotoBlock photo={field.photo} reduce={reduce} />}
         {/* mt-4 makes 40px above the diagram with the gap; -mb-2 leaves 16px to the Stack row's rule, as every row has. */}
         {field.flow && <FlowDiagram flow={field.flow} reduce={reduce} className="mt-4 -mb-2" />}
         {field.areas && field.areas.length > 0 && (
@@ -277,9 +278,16 @@ function ShortLayout({ engagement, reduce }: { engagement: ShortEngagement; redu
         <div id={owned.anchor} className={stepMargin}>
           <Reveal reduce={reduce}>
             <StepHeading number={1} label={owned.label} />
-            <div className="mt-4">
-              <BulletList items={engagement.owned} className="max-w-[48ch]" />
-              <StackRow stack={engagement.stack} className="mt-6" />
+            <div className="mt-4 flex flex-col gap-6">
+              <div className="max-w-[48ch]">
+                <p className="text-lead font-medium text-text">{engagement.ownedLead}</p>
+              </div>
+              {engagement.owned.map((p) => (
+                <p key={p} className="max-w-[48ch] text-body text-text-2">
+                  {p}
+                </p>
+              ))}
+              <StackRow stack={engagement.stack} />
             </div>
           </Reveal>
         </div>

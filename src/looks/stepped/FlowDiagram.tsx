@@ -1,19 +1,16 @@
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import type { Variants } from "motion/react";
-import { ArrowDown, ArrowRight, CornerDownRight } from "lucide-react";
-import type { Flow, FlowOutput } from "../../content/types";
+import { ArrowRight } from "lucide-react";
+import type { Flow } from "../../content/types";
 import { DURATION, EASE_OUT } from "../../motion";
 
 const STAGGER = 0.07;
-// An icon column and a text column, so every row's text starts on one edge.
+// An icon column and a text column, so the phrases under the name start on one edge. The
+// name and the full lines sit on the row's own edge.
 const ICON_ROW = "grid grid-cols-[1.25rem_1fr] gap-x-3";
 // Every row has a hairline above and the same padding.
 const ROW_CLASS = "border-t border-line py-4";
-// Output rows: icon, verb, name, ownership mark. The verb column (4.5em) fits the longest
-// verb, and is kept even when a row has no verb, so all three names share one left edge.
-const OUTPUT_GRID =
-  "grid grid-cols-[1.25rem_4.5em_minmax(0,1fr)] items-start gap-x-3 sm:grid-cols-[1.25rem_4.5em_minmax(0,1fr)_auto]";
 
 // The icon sits in a box one line tall, so it is centred on the first text line.
 function IconCell({ children }: { children: ReactNode }) {
@@ -47,14 +44,10 @@ function Row({
   );
 }
 
-function labelClass(owner: FlowOutput["owner"]): string {
-  if (owner === "self") return "font-medium text-text";
-  if (owner === "team") return "text-text-2";
-  return "text-text";
-}
-
-// Every string is a fragment of the flow's description, which is in the page for screen
-// readers, so the diagram is hidden from assistive technology.
+// Ruled rows of text: the engine's name with the phrases that read on from it, then one
+// row for each full line. Every string is a fragment of the flow's description, ignoring
+// letter case; the description is in the page for screen readers, so the diagram is hidden
+// from assistive technology.
 export default function FlowDiagram({
   flow,
   reduce,
@@ -64,58 +57,27 @@ export default function FlowDiagram({
   reduce: boolean;
   className?: string;
 }) {
-  const { source, intake, core, gate, outputs, ownerLabels } = flow;
+  const { core, does, lines } = flow;
   const body = (
     <>
       <Row reduce={reduce} className={ROW_CLASS}>
-        <p className="text-text">{source}</p>
-        <p className={`${ICON_ROW} mt-2 items-start text-text-3`}>
-          <IconCell>
-            <ArrowDown size={16} />
-          </IconCell>
-          <span>{intake}</span>
-        </p>
-      </Row>
-      <Row reduce={reduce} className={ROW_CLASS}>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-          <span className="font-medium text-text">{core.label}</span>
-          {core.owner && <span className="text-text-2">{ownerLabels[core.owner]}</span>}
-        </div>
-        <p className={`${ICON_ROW} mt-2 items-start`}>
-          <IconCell>
-            <CornerDownRight size={16} />
-          </IconCell>
-          <span>
-            <span className="text-text-2">{gate.label}</span>{" "}
-            <span className="text-text-3">{gate.verb}</span>
-          </span>
-        </p>
-      </Row>
-      {outputs.map((o, i) => (
-        <Row
-          key={o.label}
-          reduce={reduce}
-          className={`${ROW_CLASS} ${i === outputs.length - 1 ? "pb-0" : ""}`}
-        >
-          <div className={OUTPUT_GRID}>
+        <p className="font-medium text-text">{core}</p>
+        {does.map((phrase) => (
+          <p key={phrase} className={`${ICON_ROW} mt-2 items-start`}>
             <IconCell>
               <ArrowRight size={16} />
             </IconCell>
-            <span className="text-text-3">{o.verb}</span>
-            <span className="min-w-0">
-              <span className={labelClass(o.owner)}>{o.label}</span>
-              {o.after && <span className="text-text-3"> {o.after}</span>}
-            </span>
-            {o.owner && (
-              <span
-                className={`col-start-3 sm:col-start-4 ${
-                  o.owner === "self" ? "text-text-2" : "text-text-3"
-                }`}
-              >
-                {ownerLabels[o.owner]}
-              </span>
-            )}
-          </div>
+            <span className="text-text">{phrase}</span>
+          </p>
+        ))}
+      </Row>
+      {lines.map((line, i) => (
+        <Row
+          key={line}
+          reduce={reduce}
+          className={`${ROW_CLASS} ${i === lines.length - 1 ? "pb-0" : ""}`}
+        >
+          <p className="text-text">{line}</p>
         </Row>
       ))}
     </>
