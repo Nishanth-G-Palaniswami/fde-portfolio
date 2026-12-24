@@ -1,11 +1,30 @@
 import type { Certificate } from "./types";
 
 // Each row's facts (title, kind, issuer, date) were read from a document the owner supplied
-// and from the issuer's validation page: three rows on 2026-12-18, two on 2026-12-21. A kind
-// is shown only where the document prints it. Each description says what the course covers
-// and nothing about the owner; it was written on 2026-12-21 from the issuer's public course
-// or badge page. A new certificate is one new entry and one image file.
+// and from the issuer's validation page: three rows on 2026-12-18, two on 2026-12-21, one on
+// 2026-12-23. A kind is shown only where the document prints it. Each description says what
+// the course covers and nothing about the owner; it was written from the issuer's public
+// course or badge page (five on 2026-12-21, Claude Code in Action's on 2026-12-23). A new
+// certificate is one new entry and two image files, the thumbnail and the full view. The list
+// has six rows; by the owner's ruling of 2026-12-21 a seventh needs a "Show all" control first.
 export const CERTIFICATES: readonly Certificate[] = [
+  {
+    id: "claude-code-in-action",
+    title: "Claude Code in Action",
+    kind: "Certificate of completion",
+    issuer: "Anthropic Education",
+    date: "2026-12-23",
+    verifyHref: "https://verify.skilljar.com/c/nd22bm867n9p",
+    description:
+      "Setting up Claude Code for long, unattended work: CLAUDE.md, permission modes and hooks, scheduled and headless runs, GitHub Actions, verifying the results, and plugins.",
+    image: {
+      src: "/certificates/claude-code-in-action.webp",
+      width: 640,
+      height: 485,
+      alt: "Document image: Claude Code in Action, Anthropic",
+      full: { src: "/certificates/claude-code-in-action-full.webp", width: 1600, height: 1213 },
+    },
+  },
   {
     id: "claude-code-101",
     title: "Claude Code 101",
