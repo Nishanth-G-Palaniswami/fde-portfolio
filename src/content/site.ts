@@ -5,7 +5,8 @@ import type { NavItem } from "./types";
 export const SITE = {
   name: "Nishanth G Palaniswami",
   email: "ng3124@nyu.edu",
-  resumeHref: "https://nishanthgp.me/resume.pdf",
+  /** public/resume.pdf. `npm run resume` pulls the latest copy from Google Drive. */
+  resumeHref: "/resume.pdf",
   linkedinHref: "https://www.linkedin.com/in/nishanth-g-palaniswami",
   githubHref: "https://github.com/Nishanth-G-Palaniswami",
 } as const;
