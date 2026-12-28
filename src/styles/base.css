@@ -171,6 +171,8 @@ button {
   top: 0;
   z-index: 5;
   background: var(--bg);
+  /* The menu's text is sized from the header, whose width leaves out a scrollbar. */
+  container-type: inline-size;
 }
 .head .wrap {
   display: flex;
@@ -1518,10 +1520,10 @@ footer a {
   }
 }
 
-@media (max-width: 400px) {
+@container (max-width: 400px) {
   .head nav {
     column-gap: 4px;
-    font-size: 1rem;
+    font-size: clamp(0.75rem, 4.4cqi, 1rem);
   }
 }
 @media (max-width: 385px) {
@@ -1550,7 +1552,7 @@ footer a {
     --width: 3.5rem;
   }
   .head nav {
-    font-size: clamp(0.75rem, 4.375vw, 0.875rem);
+    font-size: clamp(0.75rem, 4.375cqi, 0.875rem);
   }
 }
 
