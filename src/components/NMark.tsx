@@ -1,24 +1,8 @@
-// Route-line N: two stations joined by one line. From nishanth-portfolio at 1b12202.
+// The N. public/favicon.svg holds the same path.
 export default function NMark() {
   return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <path
-        d="M8 25 V7 L24 25 V7"
-        stroke="currentColor"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="8" cy="25" r="3.5" strokeWidth="2.5" className="stroke-accent fill-bg" />
-      <circle cx="24" cy="7" r="3.5" strokeWidth="2.5" className="stroke-accent fill-bg" />
+    <svg viewBox="45 45 163.5 160" aria-hidden="true">
+      <path d="M60.48 82.85 103.39 71.87 154.23 145.15 165.53 55.98 208.44 45 192.96 167.15 150.05 178.13 99.21 104.85 87.91 194.02 45 205Z" />
     </svg>
   );
 }
