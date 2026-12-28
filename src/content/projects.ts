@@ -59,21 +59,25 @@ export const MORE_PROJECTS: readonly Project[] = [
   },
   {
     name: "voicebot",
-    summary: "Fully offline dictation: hold a key, speak, release, and cleaned text is typed",
+    summary:
+      "Dictation that runs entirely on your own computer: hold a key, speak, let go, and clean text appears in the app you’re using",
     bullets: [
-      "About 2.5 s end to end on a 4 GB laptop GPU",
-      "Boot-time CUDA compute probe with automatic CPU fallback",
-      "LLM cleanup fails safe: pastes the raw transcript rather than dropping your words",
+      "One local model writes down what you said; a second removes the “ums” and fixes punctuation",
+      "It follows corrections: “ship it Tuesday, no wait, Wednesday” becomes “ship it Wednesday”",
+      "Short phrases take about 2.5 s on a 4 GB laptop graphics card, and it switches to the processor if the card can’t be used",
+      "If the cleanup fails, it types the raw transcript, so your words aren’t lost",
     ],
     stack: "Python, faster-whisper (int8), Ollama, CUDA",
     codeHref: `${GITHUB}/voicebot`,
   },
   {
     name: "RoBERTa + LoRA",
-    summary: "News topic classification while training under 1% of the model’s weights",
+    summary:
+      "Teaching an existing language model to sort news into world, sports, business and technology by training under 1% of it",
     bullets: [
-      "94.8% test accuracy on the AG News test split",
-      "999K of 125.6M parameters trained (0.80%)",
+      "LoRA leaves the original model untouched and trains small add-on layers: 999K of 125.6M parameters (0.80%)",
+      "94.8% accuracy on the 7,600 test articles in the AG News dataset",
+      "The trained part is about 4 MB, against roughly 500 MB for a full copy of the model",
       "NYU Deep Learning group project",
     ],
     stack: "PyTorch, Hugging Face Transformers, PEFT",
@@ -92,10 +96,12 @@ export const MORE_PROJECTS: readonly Project[] = [
   },
   {
     name: "Drug-target interaction",
-    summary: "One model predicting drug-target binding and side effects together",
+    summary:
+      "One model that predicts how strongly a drug binds to a protein and which side effects it may cause",
     bullets: [
-      "Transformer encoder over SMILES strings and CNNs over molecular images, with shared task heads",
-      "Gradient-conflict analysis improved multi-task stability",
+      "It reads each drug two ways: a Transformer reads its structure written as text (SMILES), and a CNN looks at a drawing of it",
+      "Both readings feed two predictions, one for binding strength and one for side effects",
+      "Training them together helped the side-effect predictions but made binding slightly worse, because the two goals pulled the model in different directions",
       "Two-person NYU course project",
     ],
     stack: "PyTorch, RDKit, BindingDB, SIDER",

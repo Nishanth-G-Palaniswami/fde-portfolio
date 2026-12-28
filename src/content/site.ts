@@ -6,6 +6,8 @@ export const SITE = {
   email: "ng3124@nyu.edu",
   /** public/resume.pdf. `npm run resume` pulls the latest copy from Google Drive. */
   resumeHref: "/resume.pdf",
+  /** The name a downloaded copy is saved under. */
+  resumeFileName: "Nishanth-G-Palaniswami-Resume.pdf",
   linkedinHref: "https://www.linkedin.com/in/nishanth-g-palaniswami",
   githubHref: "https://github.com/Nishanth-G-Palaniswami",
 } as const;

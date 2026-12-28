@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { NAV_ITEMS, SITE, UI } from "../content/site";
 import { useCurrentSection } from "../hooks/useCurrentSection";
 import { useHeaderGlide } from "../hooks/useHeaderGlide";
+import { downloadOnTouch } from "../lib/downloadOnTouch";
 import Icon from "./Icon";
 import NMark from "./NMark";
 import ToneSwitch from "./ToneSwitch";
@@ -31,7 +32,7 @@ export default function Header() {
               {label}
             </a>
           ))}
-          <a href={SITE.resumeHref} data-glide>
+          <a href={SITE.resumeHref} onClick={downloadOnTouch} data-glide>
             {UI.resume}
           </a>
         </nav>
