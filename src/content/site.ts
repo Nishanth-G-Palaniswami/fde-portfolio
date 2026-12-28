@@ -3,6 +3,8 @@ import type { NavItem } from "./types";
 // Wording changes are the owner's to approve.
 export const SITE = {
   name: "Nishanth G Palaniswami",
+  /** As on the resume, so a search for either form finds the site. */
+  fullName: "Nishanth Ganapathy Palaniswami",
   email: "ng3124@nyu.edu",
   /** public/resume.pdf. `npm run resume` pulls the latest copy from Google Drive. */
   resumeHref: "/resume.pdf",
