@@ -1358,18 +1358,32 @@ footer a {
     height: 1.625rem;
     margin-left: 1.625rem;
   }
+  /* One line comes down from the engine and branches to each output, so they read as three
+     results of it and not as steps in a row. */
   .flow .outs {
-    padding-left: 0;
+    padding-left: 3.25rem;
   }
   .flow .outs::before {
-    left: 1.625rem;
-    top: 0;
+    display: none;
   }
-  .flow .outs .box {
-    background: var(--band);
+  .flow .outs .box::before,
+  .flow .outs .box:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: auto;
+    left: calc(-1.625rem - 2px);
+    border-left: 2px solid;
   }
   .flow .outs .box::before {
-    display: none;
+    top: -2px;
+    bottom: 50%;
+    width: 1.625rem;
+    border-top: 0;
+    border-bottom: 2px solid;
+  }
+  .flow .outs .box:not(:last-child)::after {
+    top: 50%;
+    bottom: calc(-0.875rem - 2px);
   }
   .nums {
     grid-template-columns: repeat(2, minmax(0, 1fr));
