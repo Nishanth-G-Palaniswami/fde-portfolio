@@ -49,7 +49,7 @@ export default function Contact() {
           <ResumeLink className="button quiet" />
         </div>
         <footer>
-          <span>{SITE.name}</span>
+          <span>{SITE.fullName}</span>
           <div>
             <a href={SITE.linkedinHref}>{UI.linkedin}</a>
             <a href={SITE.githubHref}>{UI.github}</a>
