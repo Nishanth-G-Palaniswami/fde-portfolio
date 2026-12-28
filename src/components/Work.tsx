@@ -1,5 +1,5 @@
 import { UI } from "../content/site";
-import type { BookingOutcome } from "../content/types";
+import type { BookingOutcome, TitledText } from "../content/types";
 import { GOT2EAT, SAIL, TAGWEBS } from "../content/work";
 import Figures from "./Figures";
 import JobHead from "./JobHead";
@@ -26,6 +26,16 @@ function BookingOutcomes({ outcomes }: { outcomes: readonly BookingOutcome[] }) 
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** A time someone outside the team changed what was built. */
+function Story({ story }: { story: TitledText }) {
+  return (
+    <div className="story">
+      <h3>{story.title}</h3>
+      <p>{story.text}</p>
     </div>
   );
 }
@@ -67,6 +77,7 @@ export default function Work() {
               <p className="lead">{GOT2EAT.lead}</p>
               <p>{GOT2EAT.text}</p>
               <BookingOutcomes outcomes={GOT2EAT.outcomes} />
+              <Story story={GOT2EAT.story} />
             </div>
             <PhotoFigure photo={GOT2EAT.photo} />
           </div>
@@ -83,6 +94,7 @@ export default function Work() {
             <div>
               <p className="lead">{SAIL.lead}</p>
               <p>{SAIL.text}</p>
+              <Story story={SAIL.story} />
             </div>
             <PhotoFigure photo={SAIL.photo} />
           </div>

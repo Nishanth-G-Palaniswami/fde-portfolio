@@ -3,8 +3,7 @@ import { useEffect } from "react";
 const SIGNALS = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
 
 /**
- * The browser looks for a shared link's section before React has drawn it, so the page would
- * open at the top. This goes there once after the first render, without a long scroll, and
+ * Takes a shared link to its section once after the first render, without a long scroll, and
  * once more when the fonts are in, since they change the height of everything above. The
  * second landing is skipped if the reader has already started to scroll.
  */

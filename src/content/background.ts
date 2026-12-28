@@ -3,7 +3,7 @@ import type { Photo, School, TitledText } from "./types";
 export const SKILLS: readonly TitledText[] = [
   {
     title: "AI and agents",
-    text: "PyTorch, Hugging Face Transformers, LoRA, RAG, MCP, Claude Agent SDK",
+    text: "PyTorch, Hugging Face Transformers, LoRA, RAG, LLM evaluation, MCP, Claude Agent SDK",
   },
   {
     title: "Backend and data",
@@ -45,7 +45,7 @@ export const SCHOOLS: readonly School[] = [
   },
   {
     id: "psg",
-    degree: "B.E. Computer Science",
+    degree: "B.E. Computer Science and Engineering",
     period: "PSG College of Technology, August 2020 to June 2024",
     detail: [
       "Co-authored ",

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { prefersReducedMotion } from "../lib/reducedMotion";
 
@@ -27,15 +27,21 @@ function hasSavedTone(): boolean {
  * The page's colour version. The script in index.html sets the first one before anything is
  * drawn: the visitor's saved choice, else the system's light or dark setting, which the page
  * keeps following until the visitor uses the switch.
+ *
+ * The HTML is made at build time as the cream version, so the first render has to say cream
+ * too. The real one is read before the browser paints.
  */
 export function useTone(): [Tone, () => void] {
-  const [tone, setTone] = useState<Tone>(() =>
-    document.documentElement.dataset.tone === "blue" ? "blue" : "cream",
-  );
+  const [tone, setTone] = useState<Tone>("cream");
   const chosen = useRef(false);
 
+  useLayoutEffect(() => {
+    const first = document.documentElement.dataset.tone === "blue" ? "blue" : "cream";
+    paint(first);
+    setTone(first);
+  }, []);
+
   useEffect(() => {
-    paint(document.documentElement.dataset.tone === "blue" ? "blue" : "cream");
     chosen.current = hasSavedTone();
     const system = window.matchMedia(DARK);
     const follow = (): void => {

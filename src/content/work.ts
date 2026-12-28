@@ -47,6 +47,10 @@ export const GOT2EAT = {
       result: "The seats are freed, and the diner isn’t left waiting on a table that is gone.",
     },
   ] satisfies readonly BookingOutcome[],
+  story: {
+    title: "What a restaurant changed",
+    text: "One restaurant worried that free bookings would let diners reserve five places and pick one later, leaving its tables empty. So we designed a cancellation rule: free until two hours before the booking, then a small fee. We’re now piloting with restaurants under a new name, Meal Club.",
+  } satisfies TitledText,
   photo: {
     src: "/photos/base44-demo-day.jpg",
     width: 768,
@@ -108,6 +112,10 @@ export const SAIL = {
   ] satisfies readonly Figure[],
   lead: "International-trade teams work inside a 10,000-category tariff schedule that changes every few weeks. Most don’t know what changed.",
   text: "I chose a deterministic engine over a model: the same two revisions must give the same answer every time, and every change must trace to its source rows.",
+  story: {
+    title: "What a demo changed",
+    text: "The first version of my duty calculator charged every product its standard duty. When I demoed it to brokers and other companies, one of them told me that isn’t how it works: each metal inside a product has its own duty rate, so the answer depends on which metals it contains and how much of each. I rebuilt the calculation around that, behind a few simple questions people can answer easily.",
+  } satisfies TitledText,
   photo: {
     src: "/photos/sail-team.jpg",
     width: 1024,
@@ -163,7 +171,7 @@ export const TAGWEBS = {
       { label: "Edliy.com", href: "https://edliy.com" },
       ", an EdTech platform",
     ],
-    "Automated CI/CD pipelines for 15+ Python/Django and REST API web apps",
+    "Automated CI/CD pipelines for Python/Django and REST API web apps",
     "Managed AWS EC2/S3 backends with CloudWatch monitoring, sustaining 99% uptime",
     "Handled Edliy’s technical onboarding: school, teacher and class accounts",
   ] satisfies readonly RichText[],

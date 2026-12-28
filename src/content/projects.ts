@@ -9,6 +9,7 @@ export const SECOND_BRAIN: Project = {
     "A permissioned local agent over Gmail, Slack, Calendar and GitHub, open-sourced as a starter kit.",
   bullets: [
     "19 deterministic guardrails across 5 permission boundaries, CI-regression-tested after a prompt-injection bypass",
+    "Found that unattended agents weren’t loading the security hook, then gave them an allowlist that refuses any call if the guard fails, with regression tests in CI",
     "Hybrid local RAG over an Obsidian vault; credentials never enter the LLM context",
     "A retrieval eval (30 dev questions, 15 held out) caught three bugs before any score could be trusted; each fix has a regression test",
     "Every outbound message lands in drafts for review; the agent never sends, pushes or deletes",

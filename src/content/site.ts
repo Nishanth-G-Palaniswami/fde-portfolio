@@ -1,7 +1,6 @@
 import type { NavItem } from "./types";
 
-// The page's wording is the redesign the owner approved on 2026-12-27. Wording changes are
-// his to make; revisions he has put off are listed in the pull request that added this file.
+// Wording changes are the owner's to approve.
 export const SITE = {
   name: "Nishanth G Palaniswami",
   email: "ng3124@nyu.edu",
@@ -18,7 +17,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Contact", href: "#contact" },
 ];
 
-// index.html's no-script fallback holds the same headline, sentence and facts.
 export const OPENING = {
   headline: "AI engineering for systems that have to be right.",
   lede: "I’m Nishanth. I build reliable AI agents, auditable data pipelines and production systems. I’m an AI Engineer at Got2eat, previously at SAIL GTX.",

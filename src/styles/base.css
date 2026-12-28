@@ -504,6 +504,17 @@ figcaption strong {
   font: 600 1.375rem/1.2 var(--display);
 }
 
+/* A time someone outside the team changed what was built */
+.story {
+  margin-top: 1.75rem;
+  border-top: 2px solid;
+  padding-top: 0.875rem;
+  max-width: 40rem;
+}
+.story p {
+  margin-top: 0.5rem;
+}
+
 /* Booking outcomes */
 .paths {
   margin-top: 1.75rem;
@@ -1316,7 +1327,7 @@ footer a {
   .slab {
     width: 100%;
     top: auto;
-    height: var(--slab-h, 58%);
+    height: var(--slab-h, 50%);
     clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
   }
   .open .wrap {
@@ -1542,6 +1553,18 @@ footer a {
   ::before,
   ::after {
     transition: none !important;
+  }
+}
+
+/* "Show more" needs scripts; without them, show everything. */
+@media (scripting: none) {
+  .tone,
+  .more {
+    display: none !important;
+  }
+  .owned .extra,
+  .certs .extra {
+    display: block !important;
   }
 }
 
