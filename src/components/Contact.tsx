@@ -1,25 +1,61 @@
+import { useEffect, useRef, useState } from "react";
 import { CONTACT, SITE, UI } from "../content/site";
-import CopyEmail from "./CopyEmail";
-import OutLink from "./OutLink";
-import Reveal from "./Reveal";
-import SectionBlock from "./SectionBlock";
+import ResumeLink from "./ResumeLink";
 
-export default function Contact({ reduce }: { reduce: boolean }) {
+const MESSAGE_MS = 2000;
+
+function CopyEmail() {
+  const [message, setMessage] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copy = async (): Promise<void> => {
+    window.clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setMessage(UI.copied);
+    } catch (error) {
+      // The reader sees what to do instead; the reason goes to the console.
+      console.error("Copying the email address failed", error);
+      setMessage(UI.copyFailed);
+    }
+    timer.current = window.setTimeout(() => setMessage(""), MESSAGE_MS);
+  };
+
   return (
-    <SectionBlock id="contact" title={UI.sections.contact} className="pb-[var(--space-section)]">
-      <div className="lg:grid lg:grid-cols-12 lg:gap-x-12">
-        <Reveal reduce={reduce} className="lg:col-span-7 lg:col-start-6">
-          <div className="text-heading font-medium">
-            <CopyEmail />
+    <>
+      <button className="button" type="button" onClick={() => void copy()}>
+        {message || UI.copy}
+      </button>
+      <span className="sr" role="status">
+        {message}
+      </span>
+    </>
+  );
+}
+
+export default function Contact() {
+  return (
+    <section className="end" id="contact">
+      <div className="wrap">
+        <h2>{CONTACT.title}</h2>
+        <a className="mail" href={`mailto:${SITE.email}`}>
+          {SITE.email}
+        </a>
+        <p className="lede">{CONTACT.note}</p>
+        <div className="ways">
+          <CopyEmail />
+          <ResumeLink className="button quiet" />
+        </div>
+        <footer>
+          <span>{SITE.name}</span>
+          <div>
+            <a href={SITE.linkedinHref}>{UI.linkedin}</a>
+            <a href={SITE.githubHref}>{UI.github}</a>
           </div>
-          <p className="mt-6 max-w-[48ch] text-body text-text-2">{CONTACT.note}</p>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-            <OutLink href={SITE.resumeHref} label={UI.resume} />
-            <OutLink href={SITE.linkedinHref} label={UI.linkedin} />
-            <OutLink href={SITE.githubHref} label={UI.github} />
-          </div>
-        </Reveal>
+        </footer>
       </div>
-    </SectionBlock>
+    </section>
   );
 }

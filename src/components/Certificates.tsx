@@ -1,40 +1,45 @@
 import { CERTIFICATES } from "../content/certificates";
 import { UI } from "../content/site";
-import { formatDate } from "../lib/formatDate";
-import RecordRow from "./RecordRow";
-import Reveal from "./Reveal";
-import SectionBlock from "./SectionBlock";
+import { formatMonth } from "../lib/formatMonth";
+import FoldList from "./FoldList";
 
-// Newest first; undated last. ISO dates compare correctly as strings.
-const SORTED = [...CERTIFICATES].sort((a, b) => {
-  if (a.date === undefined && b.date === undefined) return 0;
-  if (a.date === undefined) return 1;
-  if (b.date === undefined) return -1;
-  return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
-});
+/** One full row on a wide screen, two on a tablet, three on a phone. */
+const SHOWN = 6;
 
-export default function Certificates({ reduce }: { reduce: boolean }) {
+const NEWEST_FIRST = [...CERTIFICATES].sort((a, b) => b.date.localeCompare(a.date));
+
+export default function Certificates() {
   return (
-    <SectionBlock id="certificates" title={UI.sections.certificates}>
-      <Reveal reduce={reduce}>
-        <ul>
-          {SORTED.map((c) => (
-            <li key={c.id}>
-              <RecordRow
-                reduce={reduce}
-                image={c.image}
-                title={c.title}
-                byline={c.issuer}
-                meta={[c.kind, c.date === undefined ? undefined : formatDate(c.date)].filter(
-                  (m): m is string => m !== undefined,
-                )}
-                description={c.description}
-                link={{ href: c.verifyHref, label: UI.verify, name: c.title }}
+    <>
+      <h3 className="sub" id="certificates">
+        {UI.certificates}
+      </h3>
+      <FoldList
+        id="certificate-list"
+        className="certs"
+        show={SHOWN}
+        items={NEWEST_FIRST.map(({ id, title, issuer, date, verifyHref, image }) => ({
+          key: id,
+          content: (
+            <a href={verifyHref}>
+              <img
+                src={image.src}
+                width={image.width}
+                height={image.height}
+                alt=""
+                loading="lazy"
               />
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </SectionBlock>
+              <strong>{title}</strong>
+              <span>
+                {issuer}
+                <br />
+                {formatMonth(date)}
+              </span>
+              <span className="sr">{UI.verify}</span>
+            </a>
+          ),
+        }))}
+      />
+    </>
   );
 }

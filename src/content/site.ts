@@ -1,17 +1,9 @@
 import type { NavItem } from "./types";
 
-// Opening text is the live site's (nishanth-portfolio at 1b12202), with two changes by
-// the owner: he removed "ON AIR" on 2026-12-19, and on 2026-12-24 he chose a new last
-// clause for the sentence ("and tests built from real failures"; the live site's reads
-// "and the tests that keep both honest"). index.html's no-script fallback holds the same
-// sentence.
+// The page's wording is the redesign the owner approved on 2026-12-27. Wording changes are
+// his to make; revisions he has put off are listed in the pull request that added this file.
 export const SITE = {
   name: "Nishanth G Palaniswami",
-  role: "AI Engineer · LLM Agents & Data Pipelines",
-  thesis:
-    "I build systems that have to be right, not just impressive: agentic AI systems, audit-ready data pipelines, and tests built from real failures. NYU MSCE '26 · AI Engineer @ got2eat · previously SAIL GTX.",
-  availability: "Open to full-time roles",
-  authorization: "US work-authorized · F-1 OPT, STEM-OPT eligible",
   email: "ng3124@nyu.edu",
   resumeHref: "https://nishanthgp.me/resume.pdf",
   linkedinHref: "https://www.linkedin.com/in/nishanth-g-palaniswami",
@@ -20,54 +12,69 @@ export const SITE = {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Work", href: "#work" },
-  { label: "Systems", href: "#systems" },
-  { label: "Certificates", href: "#certificates" },
-  { label: "Education", href: "#education" },
+  { label: "Projects", href: "#projects" },
+  { label: "Background", href: "#background" },
   { label: "Contact", href: "#contact" },
 ];
 
-// Contact's second sentence is the live site's (nishanth-portfolio at 1b12202, src/App.jsx
-// lines 1790-1792; the GitHub address is line 45). The first sentence is the owner's own
-// wording of 2026-12-21 and names three job titles, which the live site's does not.
+// index.html's no-script fallback holds the same headline, sentence and facts.
+export const OPENING = {
+  headline: "AI engineering for systems that have to be right.",
+  lede: "I’m Nishanth. I build reliable AI agents, auditable data pipelines and production systems. I’m an AI Engineer at Got2eat, previously at SAIL GTX.",
+  facts: [
+    { title: "Based in", text: "New York City, NYU M.S. Computer Engineering ’26" },
+    { title: "Open to", text: "Full-time Forward Deployed, AI and Software Engineering roles" },
+    { title: "US work", text: "Authorized on F-1 OPT, STEM-OPT eligible" },
+  ],
+  // One four-digit number was misread, not four digits.
+  bug: {
+    kicker: "A bug I traced at SAIL GTX",
+    question: "Why was a computer processor charged a metals duty?",
+    figure: { value: "25%", label: "metals duty, applied in error" },
+    trace: [
+      {
+        title: "What I found",
+        text: "A four-digit number had been extracted incorrectly from a PDF table.",
+      },
+      {
+        title: "What I changed",
+        text: "I corrected the affected data and tightened the parsing logic.",
+      },
+    ],
+    link: { label: "See the SAIL GTX work", href: "#sail" },
+  },
+} as const;
+
 export const CONTACT = {
+  title: "Email me",
   note: "Open to full-time roles as a Forward Deployed Engineer, AI Engineer, or Software Engineer. Happy to chat about agentic systems, audit-ready data pipelines, or making models behave reliably in production.",
 } as const;
 
 // Interface labels. These are controls and assistive text, not claims.
 export const UI = {
   skipLink: "Skip to content",
-  resume: "Resume (PDF)",
+  mainNav: "Main",
+  resume: "Resume",
+  /** Read after "Resume" by assistive technology. */
+  resumeFormat: " (PDF)",
+  contactMe: "Contact me",
   linkedin: "LinkedIn",
   github: "GitHub",
-  copy: "Copy",
-  copied: "Copied",
-  copyFailed: "Couldn't copy. The address is ng3124@nyu.edu",
-  copiedStatus: "Email address copied",
-  verify: "Verify",
-  // Read by assistive technology on the button that opens an image's full view, before its name.
-  enlarge: "Enlarge image",
-  close: "Close",
-  stack: "Stack",
-  menu: "Menu",
-  closeMenu: "Close menu",
-  newTab: "(opens in a new tab)",
-  // Joins a step count, as in "2 of 4".
-  stepOf: "of",
-  sections: {
-    work: "Work",
-    systems: "Systems",
-    certificates: "Certificates",
-    education: "Education",
-    contact: "Contact",
-  },
-} as const;
-
-// Working field names, rendered as each field's heading; not approved copy. "ask" labels the
-// ask line inside the first field and is not a step heading.
-export const FIELD_LABELS = {
-  ask: "The ask",
-  "walked-into": "What I walked into",
+  tone: "Blue version",
+  toBlue: "Switch to the blue version",
+  toCream: "Switch to the light version",
+  sourceCode: "View source code",
+  showMore: (count: number) => `Show ${count} more`,
+  showLess: "Show less",
+  copy: "Copy email",
+  copied: "Email copied",
+  copyFailed: "Couldn’t copy, select it above",
+  /** Read after a certificate's name by assistive technology. */
+  verify: ", verify",
   owned: "What I owned",
-  "brought-back": "What I brought back",
-  "had-to-solve": "What I had to solve",
+  projects: "Projects",
+  moreProjects: "More projects",
+  skills: "Skills",
+  background: "Background",
+  certificates: "Certificates",
 } as const;
