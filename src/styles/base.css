@@ -208,6 +208,7 @@ button {
 }
 .head nav {
   display: flex;
+  align-items: center;
   gap: clamp(1rem, 2vw, 1.875rem);
 }
 /* The two profile links lose their names, then leave, as the window narrows. */
@@ -262,6 +263,34 @@ button {
 .head nav a:hover,
 .head nav a[aria-current] {
   text-decoration: underline 2px;
+}
+/* The one link in the menu that opens something else, so it is drawn as a button. */
+.head nav .resume {
+  --lean: 0.375rem;
+  isolation: isolate;
+  border-radius: 0.625rem;
+  padding: 0.5625rem 1.375rem;
+  color: var(--on-accent);
+  transition: color 0.15s;
+}
+/* The block leans like the N. Its two pointed corners are rounded more, so all four look alike. */
+.head nav .resume::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--lean);
+  z-index: -1;
+  border: 2px solid var(--accent);
+  border-radius: 0.4375rem 0.6875rem;
+  background: var(--accent);
+  transform: skewX(-16deg);
+  transition: background-color 0.15s;
+}
+.head nav .resume:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.head nav .resume:hover::before {
+  background: transparent;
 }
 .tone {
   --width: 4.5rem;
@@ -1411,7 +1440,7 @@ footer a {
     max-width: 34rem;
   }
 }
-@media (max-width: 1240px) {
+@media (max-width: 1270px) {
   .name {
     grid-template-columns: 0fr;
     opacity: 0;
@@ -1421,7 +1450,7 @@ footer a {
   }
 }
 /* Below this width the name and the menu no longer fit on one row. */
-@media (max-width: 1010px) {
+@media (max-width: 1080px) {
   html {
     scroll-padding-top: 7.25rem;
   }
@@ -1439,7 +1468,12 @@ footer a {
   .head nav {
     order: 3;
     width: 100%;
-    gap: 1.75rem;
+    gap: min(1.75rem, 4cqi);
+  }
+  /* Shorter here, to keep clear of the switch above it. */
+  .head nav .resume {
+    --lean: 0.3125rem;
+    padding-block: 0.3125rem;
   }
 }
 @media (max-width: 760px) {
@@ -1520,10 +1554,13 @@ footer a {
   }
 }
 
-@container (max-width: 400px) {
+@container (max-width: 440px) {
   .head nav {
     column-gap: 4px;
-    font-size: clamp(0.75rem, 4.4cqi, 1rem);
+    font-size: clamp(0.75rem, 3.9cqi, 1.0625rem);
+  }
+  .head nav .resume {
+    padding-inline: 0.875rem;
   }
 }
 @media (max-width: 385px) {
@@ -1552,7 +1589,10 @@ footer a {
     --width: 3.5rem;
   }
   .head nav {
-    font-size: clamp(0.75rem, 4.375cqi, 0.875rem);
+    font-size: clamp(0.6875rem, 4cqi, 0.875rem);
+  }
+  .head nav .resume {
+    padding-inline: 0.6875rem;
   }
 }
 

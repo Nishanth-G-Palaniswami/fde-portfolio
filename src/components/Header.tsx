@@ -32,7 +32,7 @@ export default function Header() {
               {label}
             </a>
           ))}
-          <a href={SITE.resumeHref} onClick={downloadOnTouch} data-glide>
+          <a className="resume" href={SITE.resumeHref} onClick={downloadOnTouch} data-glide>
             {UI.resume}
           </a>
         </nav>
