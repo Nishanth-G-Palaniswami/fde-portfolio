@@ -4,7 +4,7 @@ export const GOT2EAT = {
   heading: {
     company: "Got2eat",
     summary: [
-      "Meal Club, now starting a pilot in San Francisco, lets diners book a table at local cafes, restaurants and pizzerias. It builds on Got2eat’s community map of complete meals under $15. ",
+      "MealClub is an invite-only dining club built on AI agents. Members tell its agent, Dosa, what they want for dinner, in the app or over iMessage, and restaurants’ agents answer with a table at a member price. It grew out of Got2eat’s map of meals under $15 and is now starting its pilot in San Francisco. ",
       { label: "Visit got2eat.app", href: "https://got2eat.app" },
     ],
     role: "AI Engineer (Internship)",
@@ -61,16 +61,20 @@ export const GOT2EAT = {
   } satisfies Photo,
   owned: [
     {
-      title: "Conversational AI",
-      text: "A server-side LLM assistant that turns meal and transit requests into validated app filters, with rate limits that fail closed.",
+      title: "Booking agent",
+      text: "Dosa works out the party size, time and cuisine from a chat message, checks them against restaurants’ available times, and asks when something is unclear. The diner confirms every booking.",
     },
     {
       title: "Agent permissions and MCP",
-      text: "Consent and access controls that let members authorize and revoke external AI agents through the Model Context Protocol.",
+      text: "Members can connect their own AI assistant through the Model Context Protocol and disconnect it at any time. It can request a table, but only the member can pay.",
     },
     {
-      title: "Booking lifecycle",
-      text: "Restaurant acceptance, seat holds, diner confirmation, seating and payment, with idempotent confirmations and concurrency controls.",
+      title: "Bookings and payments",
+      text: "Restaurant acceptance, seat holds, diner confirmation, seating and paying at the table. A double tap creates one order, and a duplicate charge is refunded. The project has 3,400+ automated tests.",
+    },
+    {
+      title: "Meal search assistant",
+      text: "A server-side LLM assistant that turns meal and transit requests into validated app filters, with rate limits that fail closed.",
     },
     {
       title: "Subway and PATH routing",
