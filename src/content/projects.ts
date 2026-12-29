@@ -8,10 +8,10 @@ export const SECOND_BRAIN: Project = {
   summary:
     "A permissioned local agent over Gmail, Slack, Calendar and GitHub, open-sourced as a starter kit.",
   bullets: [
-    "19 deterministic guardrails across 5 permission boundaries, CI-regression-tested after a prompt-injection bypass",
+    "19 deterministic guardrails across 5 permission boundaries, with regression tests in CI that cover prompt-injection bypasses",
     "Found that unattended agents weren’t loading the security hook, then gave them an allowlist that refuses any call if the guard fails, with regression tests in CI",
     "Hybrid local RAG over an Obsidian vault; credentials never enter the LLM context",
-    "A retrieval eval (30 dev questions, 15 held out) caught three bugs before any score could be trusted; each fix has a regression test",
+    "Hybrid search returned the correct note in the top five for 25 of 30 development questions (83.3%). The evaluation uncovered three bugs, each now covered by a regression test",
     "Every outbound message lands in drafts for review; the agent never sends, pushes or deletes",
   ],
   stack: "Python, Claude Agent SDK, sqlite-vec, fastembed",
@@ -50,7 +50,7 @@ export const MORE_PROJECTS: readonly Project[] = [
     summary: "An evaluation of how three models write a recruiter’s next reply on a call",
     bullets: [
       "Built as a take-home for a forward-deployed engineer role; it ends in a report that recommends a model and prompt to pilot",
-      "Each case’s expected behaviour was committed before any reply was generated, held-out cases included",
+      "Each case’s expected behavior was committed before any reply was generated, held-out cases included",
       "A fixed LLM judge scores four dimensions; code checks every quote it gives and makes the pass/fail decision",
       "The report states its limits: AI-assisted labels from one reviewer, and two samples per model per case",
     ],

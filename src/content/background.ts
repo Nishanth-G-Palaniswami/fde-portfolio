@@ -40,7 +40,7 @@ export const SCHOOLS: readonly School[] = [
     degree: "M.S. Computer Engineering",
     period: "New York University, September 2024 to May 2026",
     detail:
-      "GPA 3.965/4.0 and NYU Merit Scholarship recipient. VIP Researcher on a dynamic NYC mobility map, using GIS and community surveys.",
+      "GPA 3.965/4.0 and NYU Merit Scholarship recipient. Researcher in NYU’s Vertically Integrated Projects program, mapping student mobility and belonging in New York with GIS and surveys.",
     logo: { src: "/logos/nyu.png", alt: "New York University torch" },
   },
   {
