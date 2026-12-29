@@ -11,7 +11,7 @@ export const SECOND_BRAIN: Project = {
     "19 deterministic guardrails across 5 permission boundaries, with regression tests in CI that cover prompt-injection bypasses",
     "Found that unattended agents weren’t loading the security hook, then gave them an allowlist that refuses any call if the guard fails, with regression tests in CI",
     "Hybrid local RAG over an Obsidian vault; credentials never enter the LLM context",
-    "A retrieval eval (30 dev questions, 15 held out) caught three bugs before any score could be trusted; each fix has a regression test. Hybrid search now finds the right note in its top five for 83.3% of the dev questions",
+    "Hybrid search returned the correct note in the top five for 25 of 30 development questions (83.3%). The evaluation uncovered three bugs, each now covered by a regression test",
     "Every outbound message lands in drafts for review; the agent never sends, pushes or deletes",
   ],
   stack: "Python, Claude Agent SDK, sqlite-vec, fastembed",

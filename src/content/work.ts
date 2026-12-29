@@ -152,7 +152,7 @@ export const SAIL = {
     },
     {
       title: "Duty-calculation pipeline, built solo",
-      text: "Python, SQLite, Parquet and FastAPI. I found that a flat 25% for China in the government’s source data didn’t hold for every product, before a customer saw it.",
+      text: "Python, SQLite, Parquet and FastAPI. Separately from the metals bug above, I found that the government’s source data showed a flat 25% for China that was wrong for some products, and caught it before a customer saw it.",
     },
     {
       title: "Rate tracker validation",
@@ -170,7 +170,7 @@ export const TAGWEBS = {
     period: "April 2023 to May 2024, Coimbatore",
   } satisfies JobHeading,
   owned: [
-    "Handled technical onboarding for Edliy: school, teacher and class accounts for 500+ schools in 90 days",
+    "Handled Edliy’s technical onboarding: school, teacher and class accounts",
     [
       "Built 15+ full-stack Python/Django web projects, including ",
       { label: "Edliy.com", href: "https://edliy.com" },
