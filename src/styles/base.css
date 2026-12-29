@@ -208,6 +208,7 @@ button {
 }
 .head nav {
   display: flex;
+  align-items: center;
   gap: clamp(1rem, 2vw, 1.875rem);
 }
 /* The two profile links lose their names, then leave, as the window narrows. */
@@ -262,6 +263,22 @@ button {
 .head nav a:hover,
 .head nav a[aria-current] {
   text-decoration: underline 2px;
+}
+/* The one link in the menu that opens something else, so it is drawn as a button. */
+.head nav .resume {
+  border: 2px solid var(--accent);
+  border-radius: 0.625rem;
+  background: var(--accent);
+  padding: 0.4375rem 1rem;
+  color: var(--on-accent);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.head nav .resume:hover {
+  background: transparent;
+  color: var(--accent);
+  text-decoration: none;
 }
 .tone {
   --width: 4.5rem;
@@ -1421,7 +1438,7 @@ footer a {
   }
 }
 /* Below this width the name and the menu no longer fit on one row. */
-@media (max-width: 1010px) {
+@media (max-width: 1080px) {
   html {
     scroll-padding-top: 7.25rem;
   }
@@ -1439,7 +1456,11 @@ footer a {
   .head nav {
     order: 3;
     width: 100%;
-    gap: 1.75rem;
+    gap: min(1.75rem, 4cqi);
+  }
+  /* Shorter here, to keep clear of the switch above it. */
+  .head nav .resume {
+    padding-block: 0.1875rem;
   }
 }
 @media (max-width: 760px) {
@@ -1520,10 +1541,13 @@ footer a {
   }
 }
 
-@container (max-width: 400px) {
+@container (max-width: 440px) {
   .head nav {
     column-gap: 4px;
-    font-size: clamp(0.75rem, 4.4cqi, 1rem);
+    font-size: clamp(0.75rem, 4cqi, 1.0625rem);
+  }
+  .head nav .resume {
+    padding-inline: 0.625rem;
   }
 }
 @media (max-width: 385px) {
@@ -1552,7 +1576,10 @@ footer a {
     --width: 3.5rem;
   }
   .head nav {
-    font-size: clamp(0.75rem, 4.375cqi, 0.875rem);
+    font-size: clamp(0.6875rem, 4.1cqi, 0.875rem);
+  }
+  .head nav .resume {
+    padding-inline: 0.5rem;
   }
 }
 
