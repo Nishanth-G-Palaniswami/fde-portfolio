@@ -33,7 +33,7 @@ export const OPENING = {
   bug: {
     kicker: "A bug I traced at SAIL GTX",
     question: "Why was a computer processor charged a metals duty?",
-    figure: { value: "25%", label: "metals duty, applied in error" },
+    figure: { value: "20%", label: "metals duty, applied in error" },
     trace: [
       {
         title: "What I found",
