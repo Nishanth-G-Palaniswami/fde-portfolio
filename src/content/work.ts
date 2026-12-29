@@ -4,7 +4,7 @@ export const GOT2EAT = {
   heading: {
     company: "Got2eat",
     summary: [
-      "A community map of complete meals under $15, live on the web with an iOS app in testing. Restaurant bookings are now being piloted. ",
+      "Meal Club, now starting a pilot in San Francisco, lets diners book a table at local cafes, restaurants and pizzerias. It builds on Got2eat’s community map of complete meals under $15. ",
       { label: "Visit got2eat.app", href: "https://got2eat.app" },
     ],
     role: "AI Engineer (Internship)",
@@ -49,7 +49,7 @@ export const GOT2EAT = {
   ] satisfies readonly BookingOutcome[],
   story: {
     title: "What a restaurant changed",
-    text: "One restaurant worried that free bookings would let diners reserve five places and pick one later, leaving its tables empty. So we designed a cancellation rule: free until two hours before the booking, then a small fee. We’re now starting a pilot with cafes, restaurants and pizzerias in San Francisco under a new name, Meal Club.",
+    text: "One restaurant worried that free bookings would let diners reserve five places and pick one later, leaving its tables empty. So we designed a cancellation rule: free until two hours before the booking, then a small fee.",
   } satisfies TitledText,
   photo: {
     src: "/photos/base44-demo-day.jpg",
@@ -65,16 +65,16 @@ export const GOT2EAT = {
       text: "A server-side LLM assistant that turns meal and transit requests into validated app filters, with rate limits that fail closed.",
     },
     {
+      title: "Agent permissions and MCP",
+      text: "Consent and access controls that let members authorize and revoke external AI agents through the Model Context Protocol.",
+    },
+    {
       title: "Booking lifecycle",
       text: "Restaurant acceptance, seat holds, diner confirmation, seating and payment, with idempotent confirmations and concurrency controls.",
     },
     {
       title: "Subway and PATH routing",
       text: "Routing built from GTFS transit data, with door-to-door, one-transfer arrival times shown on the map.",
-    },
-    {
-      title: "Agent permissions and MCP",
-      text: "Consent and access controls that let members authorize and revoke external AI agents through the Model Context Protocol.",
     },
     {
       title: "Restaurant tools",
