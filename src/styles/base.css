@@ -1468,6 +1468,7 @@ footer a {
   .head nav {
     order: 3;
     width: 100%;
+    justify-content: space-between;
     gap: min(1.75rem, 4cqi);
   }
   /* Shorter here, to keep clear of the switch above it. */
@@ -1536,7 +1537,6 @@ footer a {
   }
   .head nav {
     flex-wrap: wrap;
-    justify-content: space-between;
     gap: 0 0.5rem;
   }
   .skills {
