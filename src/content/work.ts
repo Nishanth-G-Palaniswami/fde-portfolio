@@ -4,7 +4,7 @@ export const GOT2EAT = {
   heading: {
     company: "Got2eat",
     summary: [
-      "A community map of complete meals under $15, on the web and iOS. ",
+      "A community map of complete meals under $15, live on the web with an iOS app in testing. Restaurant bookings are now being piloted. ",
       { label: "Visit got2eat.app", href: "https://got2eat.app" },
     ],
     role: "AI Engineer (Internship)",
@@ -49,7 +49,7 @@ export const GOT2EAT = {
   ] satisfies readonly BookingOutcome[],
   story: {
     title: "What a restaurant changed",
-    text: "One restaurant worried that free bookings would let diners reserve five places and pick one later, leaving its tables empty. So we designed a cancellation rule: free until two hours before the booking, then a small fee. We’re now piloting with restaurants under a new name, Meal Club.",
+    text: "One restaurant worried that free bookings would let diners reserve five places and pick one later, leaving its tables empty. So we designed a cancellation rule: free until two hours before the booking, then a small fee. We’re now starting a pilot with cafes, restaurants and pizzerias in San Francisco under a new name, Meal Club.",
   } satisfies TitledText,
   photo: {
     src: "/photos/base44-demo-day.jpg",
@@ -78,7 +78,7 @@ export const GOT2EAT = {
     },
     {
       title: "Restaurant tools",
-      text: "A partner dashboard for listings, deals and occupancy, pay-at-table workflows, sandbox-validated POS integrations and a loyalty-card pilot.",
+      text: "A partner dashboard for listings, deals and occupancy, pay-at-table workflows, a Square POS integration and a loyalty-card pilot.",
     },
     {
       title: "Web and iOS delivery",
@@ -92,7 +92,7 @@ export const SAIL = {
   heading: {
     company: "SAIL GTX",
     summary: [
-      "A global trade intelligence platform, backed by ",
+      "An AI trade compliance platform that classifies products, calculates duties and tracks tariff changes. Backed by ",
       { label: "Cornell Tech Runway", href: "https://tech.cornell.edu/built/sail/" },
       " and winner of a ",
       {
@@ -106,15 +106,15 @@ export const SAIL = {
   } satisfies JobHeading,
   figures: [
     { value: "5M+", label: "Tariff records versioned" },
-    { value: "166", label: "HTS releases tracked, January 2018 to May 2026" },
-    { value: "95%", label: "Revision engine accuracy, with 1,000+ changes surfaced per release" },
+    { value: "166", label: "Harmonized Tariff Schedule (HTS) releases tracked, January 2018 to May 2026" },
+    { value: "95%", label: "HTS classifier accuracy, tested on brokers’ past filings held out from training" },
     { value: "97%", label: "Scheduled runs completing without manual intervention" },
   ] satisfies readonly Figure[],
-  lead: "International-trade teams work inside a 10,000-category tariff schedule that changes every few weeks. Most don’t know what changed.",
+  lead: "International-trade teams work inside a 10,000-category tariff schedule that changes every few weeks. Finding what changed is hard.",
   text: "I chose a deterministic engine over a model: the same two revisions must give the same answer every time, and every change must trace to its source rows.",
   story: {
     title: "What a demo changed",
-    text: "The first version of my duty calculator charged every product its standard duty. When I demoed it to brokers and other companies, one of them told me that isn’t how it works: each metal inside a product has its own duty rate, so the answer depends on which metals it contains and how much of each. I rebuilt the calculation around that, behind a few simple questions people can answer easily.",
+    text: "The first version of my duty calculator charged every product its standard duty. When I demoed it to brokers and other companies, one of them told me that isn’t how it works: each metal inside a product has its own duty rate, so the answer depends on which metals it contains and how much of each. Within a week I had a first version that asks whether a product contains metal, then takes each metal’s share of the weight. We kept refining it from there.",
   } satisfies TitledText,
   photo: {
     src: "/photos/sail-team.jpg",
@@ -140,15 +140,15 @@ export const SAIL = {
   owned: [
     {
       title: "HTS revision engine, owned end to end",
-      text: "Schema, ingestion, the full release history, golden tests and normalized change detection.",
-    },
-    {
-      title: "Duty-calculation pipeline, built solo",
-      text: "Python, SQLite, Parquet and FastAPI, along with the Product DNA store.",
+      text: "Schema, ingestion, the full release history, golden tests and normalized change detection, surfacing 1,000+ changes per release.",
     },
     {
       title: "HTS classifier, co-built with the CTO",
       text: "Training data curation, model, inference pipeline and evaluation loops. It serves production traffic for international-trade customers.",
+    },
+    {
+      title: "Duty-calculation pipeline, built solo",
+      text: "Python, SQLite, Parquet and FastAPI. I found that a flat 25% for China in the government’s source data didn’t hold for every product, before a customer saw it.",
     },
     {
       title: "Rate tracker validation",
@@ -166,14 +166,14 @@ export const TAGWEBS = {
     period: "April 2023 to May 2024, Coimbatore",
   } satisfies JobHeading,
   owned: [
+    "Handled technical onboarding for Edliy: school, teacher and class accounts for 500+ schools in 90 days",
     [
       "Built 15+ full-stack Python/Django web projects, including ",
       { label: "Edliy.com", href: "https://edliy.com" },
       ", an EdTech platform",
     ],
     "Automated CI/CD pipelines for Python/Django and REST API web apps",
-    "Managed AWS EC2/S3 backends with CloudWatch monitoring, sustaining 99% uptime",
-    "Handled Edliy’s technical onboarding: school, teacher and class accounts",
+    "Managed AWS EC2/S3 backends with CloudWatch monitoring",
   ] satisfies readonly RichText[],
   figures: [
     { value: "500+", label: "Schools on Edliy within 90 days of launch" },
