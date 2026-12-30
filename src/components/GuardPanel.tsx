@@ -1,5 +1,6 @@
 import { GUARD_PANEL } from "../content/projects";
 import { GUARDRAILS_SOURCE, checkBash } from "../demos/guardrails";
+import OutLink from "./OutLink";
 
 export default function GuardPanel() {
   return (
@@ -23,7 +24,7 @@ export default function GuardPanel() {
                     ? // "B5 never push/merge/deploy" is boundary 5.
                       GUARD_PANEL.whyBlocked(boundary.charAt(1))
                     : GUARD_PANEL.whyAllowed}{" "}
-                  <a href={GUARDRAILS_SOURCE}>{GUARD_PANEL.rulesLink}</a>
+                  <OutLink href={GUARDRAILS_SOURCE}>{GUARD_PANEL.rulesLink}</OutLink>
                 </p>
               </div>
             </details>

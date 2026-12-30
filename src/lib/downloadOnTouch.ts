@@ -9,5 +9,6 @@ import { SITE } from "../content/site";
 export function downloadOnTouch(event: MouseEvent<HTMLAnchorElement>): void {
   if (window.matchMedia("(pointer: coarse)").matches) {
     event.currentTarget.download = SITE.resumeFileName;
+    event.currentTarget.removeAttribute("target");
   }
 }

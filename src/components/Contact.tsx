@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTACT, SITE, UI } from "../content/site";
 import ResumeLink from "./ResumeLink";
+import OutLink from "./OutLink";
 
 const MESSAGE_MS = 2000;
 
@@ -51,8 +52,8 @@ export default function Contact() {
         <footer>
           <span>{SITE.fullName}</span>
           <div>
-            <a href={SITE.linkedinHref}>{UI.linkedin}</a>
-            <a href={SITE.githubHref}>{UI.github}</a>
+            <OutLink href={SITE.linkedinHref}>{UI.linkedin}</OutLink>
+            <OutLink href={SITE.githubHref}>{UI.github}</OutLink>
           </div>
         </footer>
       </div>
