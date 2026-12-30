@@ -126,39 +126,40 @@ export const MORE_PROJECTS: readonly Project[] = [
 // The opening decision of one lesson, in the lesson's own words. Every choice leads to the same finding.
 export const LESSON_PANEL = {
   title: "Try a decision",
-  request: "“One more thing! An AI that writes the pickup list!”",
+  request: "“I’m keeping the excavator. Moose says 24 hours’ notice is fine.”",
   situation:
-    "Every evening, Ria at the front desk of a rental company makes a list of the machines that customers pick up the next day. It takes her an hour. Pip, the manager, wants an AI to write it.",
-  question: "What do you do first?",
+    "Gus asked Moose, a rental company’s AI, how much notice he needs to keep his excavator longer. The current policy says 48 hours. Moose searches the company’s files, then answers from what it finds. Pip, the manager, blames the model.",
+  question: "Where do you start?",
   choices: [
     {
-      label: "Build a first version of the AI, so that Pip can try it",
+      label: "Switch to a better model",
       reply:
-        "A quick version can teach you a lot. But you don’t know yet why the list takes an hour, so you would be guessing what to build.",
+        "That is Pip’s idea too. But a better model would be handed the same page. Before changing the model, look at what it read.",
     },
     {
-      label: "Sit with Ria while she makes tonight’s list",
+      label: "Read the page Moose answered from",
       sound: true,
       reply:
-        "Good start. She does this every day, so she can show you what no request would mention.",
+        "Good place to start. The page shows that the mistake was there before the model answered.",
     },
     {
-      label: "Ask Pip to write down exactly what the AI should do",
+      label: "Rewrite the prompt",
       reply:
-        "Pip decides what matters to the company, so do talk to him. But he has never made the list himself. Ria has.",
+        "A better prompt would still sit on top of the same page. Look at what the model read first.",
     },
     {
-      label: "Compare a few models, to find the best one for lists",
-      reply: "That answers “which AI?” before you know whether the list needs one.",
+      label: "Ask Gus to try again",
+      reply:
+        "Asking again tells you whether the mistake repeats, and it does. Gus would only get the same answer. The log shows what Moose read, so look there.",
     },
   ],
   soundTitle: "Sound first step",
   revisitTitle: "Worth another look",
   finding: {
-    title: "She types what the computer already knows.",
-    text: "Everything on the list is already in the booking system. Writing isn’t the problem. Typing it all a second time is.",
+    title: "Moose read the old policy.",
+    text: "The answer matches the page, but the page is out of date. It is from 2023 and says 24 hours. The new one says 48 hours.",
   },
-  // Once this lesson is out, link to it with the answer filled in: /what-an-fde-does/?first=watch
+  // Once this lesson is out, link to it with the answer filled in: /rag/?first=passage
   next: { label: "See more on The FDE Guy", href: "https://thefdeguy.me" },
   note: "The company and its people are fictional, and the results are written in advance.",
 } as const;
