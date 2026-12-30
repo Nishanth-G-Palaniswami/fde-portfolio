@@ -138,6 +138,7 @@ export const LESSON_PANEL = {
     },
     {
       label: "Sit with Ria while she makes tonight’s list",
+      sound: true,
       reply:
         "Good start. She does this every day, so she can show you what no request would mention.",
     },
@@ -151,11 +152,14 @@ export const LESSON_PANEL = {
       reply: "That answers “which AI?” before you know whether the list needs one.",
     },
   ],
-  replyTitle: "About your choice",
+  soundTitle: "Sound first step",
+  revisitTitle: "Worth another look",
   finding: {
     title: "She types what the computer already knows.",
     text: "Everything on the list is already in the booking system. Writing isn’t the problem. Typing it all a second time is.",
   },
+  // Once this lesson is out, link to it with the answer filled in: /what-an-fde-does/?first=watch
+  next: { label: "See more on The FDE Guy", href: "https://thefdeguy.me" },
   note: "The company and its people are fictional, and the results are written in advance.",
 } as const;
 

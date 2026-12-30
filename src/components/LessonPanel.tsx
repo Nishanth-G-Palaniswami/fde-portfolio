@@ -24,8 +24,8 @@ export default function LessonPanel() {
       <div role="status">
         {choice && (
           <ol className="moment">
-            <li>
-              <b>{COPY.replyTitle}</b>
+            <li className={"sound" in choice ? "sound" : undefined}>
+              <b>{"sound" in choice ? COPY.soundTitle : COPY.revisitTitle}</b>
               {choice.reply}
             </li>
             <li className="stop">
@@ -35,6 +35,11 @@ export default function LessonPanel() {
           </ol>
         )}
       </div>
+      {choice && (
+        <a className="code" href={COPY.next.href}>
+          {COPY.next.label}
+        </a>
+      )}
       <p className="note">{COPY.note}</p>
     </div>
   );

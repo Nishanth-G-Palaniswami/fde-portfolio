@@ -976,6 +976,28 @@ figcaption strong {
 .lesson .picks {
   flex-direction: column;
 }
+/* A check in place of the dot. */
+.lesson .sound::before {
+  left: 0.25rem;
+  top: 0.2em;
+  width: 0.5rem;
+  height: 0.875rem;
+  border: solid;
+  border-width: 0 3px 3px 0;
+  border-radius: 0;
+  background: none;
+  rotate: 45deg;
+}
+.lesson .code {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream);
+  margin-top: 1.125rem;
+}
+.lesson .code:hover {
+  background: none;
+  color: var(--cream);
+}
 .acts {
   margin-top: 1rem;
   border-bottom: 2px solid;
