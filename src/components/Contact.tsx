@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CONTACT, SITE, UI } from "../content/site";
+import { CONTACT, RIGHTS, SITE, UI } from "../content/site";
 import ResumeLink from "./ResumeLink";
 import OutLink from "./OutLink";
 
@@ -50,7 +50,9 @@ export default function Contact() {
           <ResumeLink className="button quiet" />
         </div>
         <footer>
-          <span>{SITE.fullName}</span>
+          <span>
+            © {RIGHTS.year} {SITE.fullName}. {RIGHTS.reserved}
+          </span>
           <div>
             <OutLink href={SITE.linkedinHref}>{UI.linkedin}</OutLink>
             <OutLink href={SITE.githubHref}>{UI.github}</OutLink>

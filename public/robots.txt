@@ -1,3 +1,7 @@
+# (c) 2026 Nishanth Ganapathy Palaniswami. All rights reserved.
+# You're welcome to read, index and cite this site. Please don't copy its design,
+# writing or artwork, by hand or with an AI tool.
+
 User-agent: *
 Allow: /
 

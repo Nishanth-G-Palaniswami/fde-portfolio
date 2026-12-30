@@ -53,6 +53,13 @@ export const CONTACT = {
   note: "Open to full-time roles as a Forward Deployed Engineer, AI Engineer, or Software Engineer. Happy to chat about agentic systems, audit-ready data pipelines, or making models behave reliably in production.",
 } as const;
 
+// The LICENSE file has the details. The request not to copy is in public/robots.txt, not on the page.
+export const RIGHTS = {
+  /** The year this version was first published. */
+  year: 2026,
+  reserved: "All rights reserved.",
+} as const;
+
 // Interface labels. These are controls and assistive text, not claims.
 export const UI = {
   skipLink: "Skip to content",
