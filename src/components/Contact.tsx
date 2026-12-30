@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTACT, RIGHTS, SITE, UI } from "../content/site";
+import { useCopyrightYear } from "../hooks/useCopyrightYear";
 import ResumeLink from "./ResumeLink";
 import OutLink from "./OutLink";
 
@@ -37,6 +38,7 @@ function CopyEmail() {
 }
 
 export default function Contact() {
+  const year = useCopyrightYear();
   return (
     <section className="end" id="contact">
       <div className="wrap">
@@ -51,7 +53,7 @@ export default function Contact() {
         </div>
         <footer>
           <span>
-            © {RIGHTS.year} {SITE.fullName}. {RIGHTS.reserved}
+            © {year} {SITE.fullName}. {RIGHTS.reserved}
           </span>
           <div>
             <OutLink href={SITE.linkedinHref}>{UI.linkedin}</OutLink>

@@ -55,8 +55,8 @@ export const CONTACT = {
 
 // The LICENSE file has the details. The request not to copy is in public/robots.txt, not on the page.
 export const RIGHTS = {
-  /** The year this version was first published. */
-  year: 2026,
+  /** The year the site was first published. The footer shows the current year from then on. */
+  firstYear: 2026,
   reserved: "All rights reserved.",
 } as const;
 
