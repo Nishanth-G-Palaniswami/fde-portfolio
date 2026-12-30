@@ -1051,6 +1051,44 @@ figcaption strong {
 }
 .lesson .picks {
   flex-direction: column;
+  gap: 0.75rem;
+}
+/* Solid, raised and with an arrow, so they read as buttons without a hover or a tap. */
+.lesson button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0.25rem 0 var(--ochre);
+  cursor: pointer;
+}
+.lesson button::after {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.25rem;
+  border: solid;
+  border-width: 2.5px 2.5px 0 0;
+  rotate: 45deg;
+}
+.lesson button:hover {
+  background: var(--paper);
+  translate: 0 0.125rem;
+  box-shadow: 0 0.125rem 0 var(--ochre);
+}
+.lesson button:active,
+.lesson button[aria-pressed="true"] {
+  translate: 0 0.25rem;
+  box-shadow: none;
+}
+.lesson button[aria-pressed="true"] {
+  background: var(--cobalt);
+  color: var(--cream);
 }
 /* A check in place of the dot. */
 .lesson .sound::before {
