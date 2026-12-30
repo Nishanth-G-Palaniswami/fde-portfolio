@@ -5,7 +5,7 @@ import type { Project } from "../content/types";
 import CallPanel from "./CallPanel";
 import CensusPanel from "./CensusPanel";
 import GuardPanel from "./GuardPanel";
-import SourceLink from "./SourceLink";
+import ProjectLink from "./ProjectLink";
 
 function Bullets({ project }: { project: Project }) {
   return (
@@ -26,7 +26,7 @@ function Featured({ project, children }: { project: Project; children: ReactNode
         <p>{project.summary}</p>
         <Bullets project={project} />
         <p className="stack">{project.stack}</p>
-        <SourceLink project={project} />
+        <ProjectLink project={project} />
       </div>
       {children}
     </article>
@@ -35,7 +35,7 @@ function Featured({ project, children }: { project: Project; children: ReactNode
 
 function ProjectRow({ project }: { project: Project }) {
   return (
-    <details>
+    <details open={project.startsOpen}>
       <summary>
         <h3>{project.name}</h3>
         <p>{project.summary}</p>
@@ -43,7 +43,7 @@ function ProjectRow({ project }: { project: Project }) {
       <div className="body">
         <div>
           <p>{project.stack}</p>
-          <SourceLink project={project} />
+          <ProjectLink project={project} />
         </div>
         <div>
           <Bullets project={project} />

@@ -41,7 +41,10 @@ export type Project = {
   summary: string;
   bullets: readonly string[];
   stack: string;
-  codeHref: string;
+  /** Where the project's button leads: its public code, or its own site. */
+  link: { to: "code" | "site"; href: string };
+  /** Its details show without a click. */
+  startsOpen?: true;
 };
 
 export type Certificate = {
