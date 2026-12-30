@@ -2,7 +2,21 @@ import type { Project, TitledText } from "./types";
 
 const GITHUB = "https://github.com/Nishanth-G-Palaniswami";
 
-// The three projects with a panel beside them.
+// The projects with a panel beside them.
+export const FDE_GUY: Project = {
+  name: "The FDE Guy",
+  summary:
+    "Free interactive lessons on forward deployed engineering, which I design, write and run.",
+  bullets: [
+    "Each lesson opens with a customer’s report: you decide what to look at, choose a fix and test it again",
+    "A weak fix plays out too, so you can see why it falls short",
+    "Then the cause changes, and you use the same thinking on a new case",
+    "Technical claims are checked against published sources",
+  ],
+  stack: "Astro, Supabase, Netlify",
+  link: { to: "site", href: "https://thefdeguy.me" },
+};
+
 export const SECOND_BRAIN: Project = {
   name: "Second Brain",
   summary:
@@ -45,20 +59,6 @@ export const CENSUS: Project = {
 };
 
 export const MORE_PROJECTS: readonly Project[] = [
-  {
-    name: "The FDE Guy",
-    summary:
-      "Free interactive lessons on forward deployed engineering, which I design, write and run",
-    bullets: [
-      "Each lesson opens with a customer’s report: you decide what to look at, choose a fix and test it again",
-      "A weak fix plays out too, so you can see why it falls short",
-      "Then the cause changes, and you use the same thinking on a new case",
-      "Companies and records are fictional; technical claims are checked against published sources",
-    ],
-    stack: "Astro, Supabase, Netlify",
-    link: { to: "site", href: "https://thefdeguy.me" },
-    startsOpen: true,
-  },
   {
     name: "Right on Cue",
     summary: "An evaluation of how three models write a recruiter’s next reply on a call",
@@ -122,6 +122,42 @@ export const MORE_PROJECTS: readonly Project[] = [
     link: { to: "code", href: `${GITHUB}/Multi-Modal-Deep-Learning-for-Joint-Prediction-of-Drug-Target-Interaction-and-Side-Effects` },
   },
 ];
+
+// The opening decision of one lesson, in the lesson's own words. Every choice leads to the same finding.
+export const LESSON_PANEL = {
+  title: "Try a decision",
+  request: "“One more thing! An AI that writes the pickup list!”",
+  situation:
+    "Every evening, Ria at the front desk of a rental company makes a list of the machines that customers pick up the next day. It takes her an hour. Pip, the manager, wants an AI to write it.",
+  question: "What do you do first?",
+  choices: [
+    {
+      label: "Build a first version of the AI, so that Pip can try it",
+      reply:
+        "A quick version can teach you a lot. But you don’t know yet why the list takes an hour, so you would be guessing what to build.",
+    },
+    {
+      label: "Sit with Ria while she makes tonight’s list",
+      reply:
+        "Good start. She does this every day, so she can show you what no request would mention.",
+    },
+    {
+      label: "Ask Pip to write down exactly what the AI should do",
+      reply:
+        "Pip decides what matters to the company, so do talk to him. But he has never made the list himself. Ria has.",
+    },
+    {
+      label: "Compare a few models, to find the best one for lists",
+      reply: "That answers “which AI?” before you know whether the list needs one.",
+    },
+  ],
+  replyTitle: "About your choice",
+  finding: {
+    title: "She types what the computer already knows.",
+    text: "Everything on the list is already in the booking system. Writing isn’t the problem. Typing it all a second time is.",
+  },
+  note: "The company and its people are fictional, and the results are written in advance.",
+} as const;
 
 // Second Brain's panel. Allowed or blocked is worked out from the command by the project's
 // own rules (src/demos/guardrails.ts), never written here.

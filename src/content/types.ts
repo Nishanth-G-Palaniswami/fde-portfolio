@@ -43,8 +43,6 @@ export type Project = {
   stack: string;
   /** Where the project's button leads: its public code, or its own site. */
   link: { to: "code" | "site"; href: string };
-  /** Its details show without a click. */
-  startsOpen?: true;
 };
 
 export type Certificate = {
