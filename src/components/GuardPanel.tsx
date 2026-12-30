@@ -10,7 +10,8 @@ export default function GuardPanel() {
         {GUARD_PANEL.actions.map(({ name, command }) => {
           const boundary = checkBash(command);
           return (
-            <details key={name}>
+            // A shared name lets the browser keep only one of them open.
+            <details key={name} name="guard">
               <summary>
                 <span>{name}</span>
                 <strong data-v={boundary ? "no" : "yes"}>
