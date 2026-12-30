@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LESSON_PANEL as COPY } from "../content/projects";
+import Greeting from "./Greeting";
 
 export default function LessonPanel() {
   const [chosen, setChosen] = useState<number>();
@@ -7,6 +8,7 @@ export default function LessonPanel() {
 
   return (
     <div className="demo lesson">
+      <Greeting text={COPY.greeting} />
       <h4>{COPY.title}</h4>
       <p className="ask">{COPY.request}</p>
       <p>{COPY.situation}</p>

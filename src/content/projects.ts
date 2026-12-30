@@ -125,6 +125,7 @@ export const MORE_PROJECTS: readonly Project[] = [
 
 // The opening decision of one lesson, in the lesson's own words. Every choice leads to the same finding.
 export const LESSON_PANEL = {
+  greeting: "Hi!",
   title: "Try a decision",
   request: "“I’m keeping the excavator. Moose says 24 hours’ notice is fine.”",
   situation:
