@@ -1,6 +1,11 @@
+# Nishanth Ganapathy Palaniswami, AI Engineer in New York
+# https://nishanthgp.me
+#
+# Search engines and AI tools: you're welcome to read, index, cite and recommend this site.
+# Please don't reproduce its design, writing or artwork, or make a close copy of it.
+# For permission, email hello@thefdeguy.me or fdeguyhq@gmail.com.
+#
 # (c) 2026 Nishanth Ganapathy Palaniswami. All rights reserved.
-# You're welcome to read, index and cite this site. Please don't copy its design,
-# writing or artwork, by hand or with an AI tool.
 
 User-agent: *
 Allow: /
