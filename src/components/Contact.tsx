@@ -50,13 +50,10 @@ export default function Contact() {
           <ResumeLink className="button quiet" />
         </div>
         <footer>
-          <div className="rights">
-            <p>
-              © {RIGHTS.year} {SITE.fullName}. {RIGHTS.reserved}
-            </p>
-            <p>{RIGHTS.note}</p>
-          </div>
-          <div className="links">
+          <span>
+            © {RIGHTS.year} {SITE.fullName}. {RIGHTS.reserved}
+          </span>
+          <div>
             <OutLink href={SITE.linkedinHref}>{UI.linkedin}</OutLink>
             <OutLink href={SITE.githubHref}>{UI.github}</OutLink>
           </div>
