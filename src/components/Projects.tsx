@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import { CENSUS, INTERVOICE, MORE_PROJECTS, SECOND_BRAIN } from "../content/projects";
+import { CENSUS, FDE_GUY, INTERVOICE, MORE_PROJECTS, SECOND_BRAIN } from "../content/projects";
 import { UI } from "../content/site";
 import type { Project } from "../content/types";
 import CallPanel from "./CallPanel";
 import CensusPanel from "./CensusPanel";
 import GuardPanel from "./GuardPanel";
-import SourceLink from "./SourceLink";
+import LessonPanel from "./LessonPanel";
+import ProjectLink from "./ProjectLink";
 
 function Bullets({ project }: { project: Project }) {
   return (
@@ -26,7 +27,7 @@ function Featured({ project, children }: { project: Project; children: ReactNode
         <p>{project.summary}</p>
         <Bullets project={project} />
         <p className="stack">{project.stack}</p>
-        <SourceLink project={project} />
+        <ProjectLink project={project} />
       </div>
       {children}
     </article>
@@ -43,7 +44,7 @@ function ProjectRow({ project }: { project: Project }) {
       <div className="body">
         <div>
           <p>{project.stack}</p>
-          <SourceLink project={project} />
+          <ProjectLink project={project} />
         </div>
         <div>
           <Bullets project={project} />
@@ -58,6 +59,9 @@ export default function Projects() {
     <section className="sec sheet" id="projects">
       <div className="wrap">
         <h2 className="title">{UI.projects}</h2>
+        <Featured project={FDE_GUY}>
+          <LessonPanel />
+        </Featured>
         <Featured project={SECOND_BRAIN}>
           <GuardPanel />
         </Featured>

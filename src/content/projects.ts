@@ -2,7 +2,21 @@ import type { Project, TitledText } from "./types";
 
 const GITHUB = "https://github.com/Nishanth-G-Palaniswami";
 
-// The three projects with a panel beside them.
+// The projects with a panel beside them.
+export const FDE_GUY: Project = {
+  name: "The FDE Guy",
+  summary:
+    "Free interactive lessons on forward deployed engineering, which I design, write and run.",
+  bullets: [
+    "Each lesson opens with a customer’s report: you decide what to look at, choose a fix and test it again",
+    "A weak fix plays out too, so you can see why it falls short",
+    "Then the cause changes, and you use the same thinking on a new case",
+    "Technical claims are checked against published sources",
+  ],
+  stack: "Astro, Supabase, Netlify",
+  link: { to: "site", href: "https://thefdeguy.me" },
+};
+
 export const SECOND_BRAIN: Project = {
   name: "Second Brain",
   summary:
@@ -15,7 +29,7 @@ export const SECOND_BRAIN: Project = {
     "Every outbound message lands in drafts for review; the agent never sends, pushes or deletes",
   ],
   stack: "Python, Claude Agent SDK, sqlite-vec, fastembed",
-  codeHref: `${GITHUB}/second-brain`,
+  link: { to: "code", href: `${GITHUB}/second-brain` },
 };
 
 export const INTERVOICE: Project = {
@@ -27,7 +41,7 @@ export const INTERVOICE: Project = {
     "Interview rules live in code, not the prompt: no answer is recorded until the agent asks an unscripted follow-up",
   ],
   stack: "Python, LiveKit Agents, FastAPI, pytest",
-  codeHref: `${GITHUB}/InterVoiceAI`,
+  link: { to: "code", href: `${GITHUB}/InterVoiceAI` },
 };
 
 export const CENSUS: Project = {
@@ -41,7 +55,7 @@ export const CENSUS: Project = {
     "Clones and runs offline via a bundled sample, no API key required",
   ],
   stack: "Dagster, dbt, DuckDB, Python, GitHub Actions",
-  codeHref: `${GITHUB}/census-trade-warehouse`,
+  link: { to: "code", href: `${GITHUB}/census-trade-warehouse` },
 };
 
 export const MORE_PROJECTS: readonly Project[] = [
@@ -55,7 +69,7 @@ export const MORE_PROJECTS: readonly Project[] = [
       "The report states its limits: AI-assisted labels from one reviewer, and two samples per model per case",
     ],
     stack: "Python, OpenAI and Gemini APIs, Streamlit, pytest",
-    codeHref: `${GITHUB}/take2-right-on-cue`,
+    link: { to: "code", href: `${GITHUB}/take2-right-on-cue` },
   },
   {
     name: "voicebot",
@@ -68,7 +82,7 @@ export const MORE_PROJECTS: readonly Project[] = [
       "If the cleanup fails, it types the raw transcript, so your words aren’t lost",
     ],
     stack: "Python, faster-whisper (int8), Ollama, CUDA",
-    codeHref: `${GITHUB}/voicebot`,
+    link: { to: "code", href: `${GITHUB}/voicebot` },
   },
   {
     name: "RoBERTa + LoRA",
@@ -81,7 +95,7 @@ export const MORE_PROJECTS: readonly Project[] = [
       "NYU Deep Learning group project",
     ],
     stack: "PyTorch, Hugging Face Transformers, PEFT",
-    codeHref: `${GITHUB}/lora-roberta-agnews`,
+    link: { to: "code", href: `${GITHUB}/lora-roberta-agnews` },
   },
   {
     name: "MetroScan",
@@ -92,7 +106,7 @@ export const MORE_PROJECTS: readonly Project[] = [
       "Stations clustered into usage types, with rolling-window detection of disruptions",
     ],
     stack: "PySpark, Spark MLlib, Parquet",
-    codeHref: `${GITHUB}/metroscan-nyc-subway-ridership`,
+    link: { to: "code", href: `${GITHUB}/metroscan-nyc-subway-ridership` },
   },
   {
     name: "Drug-target interaction",
@@ -105,9 +119,51 @@ export const MORE_PROJECTS: readonly Project[] = [
       "Two-person NYU course project",
     ],
     stack: "PyTorch, RDKit, BindingDB, SIDER",
-    codeHref: `${GITHUB}/Multi-Modal-Deep-Learning-for-Joint-Prediction-of-Drug-Target-Interaction-and-Side-Effects`,
+    link: { to: "code", href: `${GITHUB}/Multi-Modal-Deep-Learning-for-Joint-Prediction-of-Drug-Target-Interaction-and-Side-Effects` },
   },
 ];
+
+// The opening decision of one lesson, in the lesson's own words. Every choice leads to the same finding.
+export const LESSON_PANEL = {
+  greeting: "Hi!",
+  title: "Try a decision",
+  request: "“I’m keeping the excavator. Moose says 24 hours’ notice is fine.”",
+  situation:
+    "Gus asked Moose, a rental company’s AI, how much notice he needs to keep his excavator longer. The current policy says 48 hours. Moose searches the company’s files, then answers from what it finds. Pip, the manager, blames the model.",
+  question: "Where do you start?",
+  choices: [
+    {
+      label: "Switch to a better model",
+      reply:
+        "That is Pip’s idea too. But a better model would be handed the same page. Before changing the model, look at what it read.",
+    },
+    {
+      label: "Read the page Moose answered from",
+      sound: true,
+      reply:
+        "Good place to start. The page shows that the mistake was there before the model answered.",
+    },
+    {
+      label: "Rewrite the prompt",
+      reply:
+        "A better prompt would still sit on top of the same page. Look at what the model read first.",
+    },
+    {
+      label: "Ask Gus to try again",
+      reply:
+        "Asking again tells you whether the mistake repeats, and it does. Gus would only get the same answer. The log shows what Moose read, so look there.",
+    },
+  ],
+  soundTitle: "Sound first step",
+  revisitTitle: "Worth another look",
+  finding: {
+    title: "Moose read the old policy.",
+    text: "The answer matches the page, but the page is out of date. It is from 2023 and says 24 hours. The new one says 48 hours.",
+  },
+  // Once this lesson is out, link to it with the answer filled in: /rag/?first=passage
+  next: { label: "See more on The FDE Guy", href: "https://thefdeguy.me" },
+  note: "The company and its people are fictional, and the results are written in advance.",
+} as const;
 
 // Second Brain's panel. Allowed or blocked is worked out from the command by the project's
 // own rules (src/demos/guardrails.ts), never written here.

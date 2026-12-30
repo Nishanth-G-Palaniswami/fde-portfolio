@@ -67,6 +67,7 @@ export const UI = {
   toBlue: "Switch to the blue version",
   toCream: "Switch to the light version",
   sourceCode: "View source code",
+  visitSite: "Visit the site",
   showMore: (count: number) => `Show ${count} more`,
   showLess: "Show less",
   copy: "Copy email",
