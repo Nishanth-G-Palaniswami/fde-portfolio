@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LESSON_PANEL as COPY } from "../content/projects";
 import Greeting from "./Greeting";
+import OutLink from "./OutLink";
 
 export default function LessonPanel() {
   const [chosen, setChosen] = useState<number>();
@@ -38,9 +39,9 @@ export default function LessonPanel() {
         )}
       </div>
       {choice && (
-        <a className="code" href={COPY.next.href}>
+        <OutLink className="code" href={COPY.next.href}>
           {COPY.next.label}
-        </a>
+        </OutLink>
       )}
       <p className="note">{COPY.note}</p>
     </div>
