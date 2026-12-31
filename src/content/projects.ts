@@ -133,22 +133,26 @@ export const LESSON_PANEL = {
   question: "Where do you start?",
   choices: [
     {
+      id: "model",
       label: "Switch to a better model",
       reply:
         "That is Pip’s idea too. But a better model would be handed the same page. Before changing the model, look at what it read.",
     },
     {
+      id: "passage",
       label: "Read the page Moose answered from",
       sound: true,
       reply:
         "Good place to start. The page shows that the mistake was there before the model answered.",
     },
     {
+      id: "prompt",
       label: "Rewrite the prompt",
       reply:
         "A better prompt would still sit on top of the same page. Look at what the model read first.",
     },
     {
+      id: "retry",
       label: "Ask Gus to try again",
       reply:
         "Asking again tells you whether the mistake repeats, and it does. Gus would only get the same answer. The log shows what Moose read, so look there.",
@@ -160,8 +164,8 @@ export const LESSON_PANEL = {
     title: "Moose read the old policy.",
     text: "The answer matches the page, but the page is out of date. It is from 2023 and says 24 hours. The new one says 48 hours.",
   },
-  // Once this lesson is out, link to it with the answer filled in: /rag/?first=passage
-  next: { label: "See more on The FDE Guy", href: "https://thefdeguy.me" },
+  // The lesson opens on the result of the answer given here, so the ids are the lesson's own.
+  next: { label: "See the full case on The FDE Guy", href: "https://thefdeguy.me/rag/?first=" },
   note: "The company and its people are fictional, and the results are written in advance.",
 } as const;
 
