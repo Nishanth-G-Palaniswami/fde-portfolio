@@ -39,7 +39,7 @@ export default function LessonPanel() {
         )}
       </div>
       {choice && (
-        <OutLink className="code" href={COPY.next.href}>
+        <OutLink className="code" href={COPY.next.href + choice.id}>
           {COPY.next.label}
         </OutLink>
       )}
