@@ -165,7 +165,7 @@ export const LESSON_PANEL = {
     text: "The answer matches the page, but the page is out of date. It is from 2023 and says 24 hours. The new one says 48 hours.",
   },
   // The lesson opens on the result of the answer given here, so the ids are the lesson's own.
-  next: { label: "Continue this lesson", href: "https://thefdeguy.me/rag/?first=" },
+  next: { label: "See the full case on The FDE Guy", href: "https://thefdeguy.me/rag/?first=" },
   note: "The company and its people are fictional, and the results are written in advance.",
 } as const;
 
