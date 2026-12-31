@@ -5,7 +5,7 @@ export const GOT2EAT = {
     company: "Got2eat",
     summary: [
       "MealClub is an invite-only dining club built on AI agents. Members tell its agent, Dosa, what they want for dinner, in the app or over iMessage, and restaurants’ agents answer with a table at a member price. It grew out of Got2eat’s map of meals under $15 and is now starting its pilot in San Francisco. ",
-      { label: "Visit got2eat.app", href: "https://got2eat.app" },
+      { label: "See MealClub", href: "https://joinmealclub.com" },
     ],
     role: "AI Engineer (Internship)",
     period: "August 2026 to present, New York",
