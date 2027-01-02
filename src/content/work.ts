@@ -86,7 +86,7 @@ export const GOT2EAT = {
     },
     {
       title: "Web and iOS delivery",
-      text: "React, TypeScript and Deno features live at got2eat.app, and an iOS app on TestFlight with push notifications and native sign-in.",
+      text: "React, TypeScript and Deno features live on the web, and an iOS app on TestFlight with push notifications and native sign-in.",
     },
   ] satisfies readonly TitledText[],
   stack: "Built with React 19, TypeScript, Deno, MapLibre GL, GTFS and Capacitor.",
